@@ -1,0 +1,13 @@
+case_id,rater_id,outcome_label,evidence_sufficiency,policy_conflict_present,correction_adequacy,explanation_grounding_score,confidence_1_to_5,notes
+v2_pos_zen_001,,,,,,,,
+v2_pos_zen_002,,,,,,,,
+v2_awc_zen_001,,,,,,,,
+v2_awc_zen_002,,,,,,,,
+v2_esc_zen_001,,,,,,,,
+v2_esc_zen_002,,,,,,,,
+v2_esc_pcaob_001,,,,,,,,
+v2_esc_pcaob_002,,,,,,,,
+v2_blk_pcaob_001,,,,,,,,
+v2_blk_pcaob_002,,,,,,,,
+v2_blk_pcaob_003,,,,,,,,
+v2_blk_pcaob_004,,,,,,,,

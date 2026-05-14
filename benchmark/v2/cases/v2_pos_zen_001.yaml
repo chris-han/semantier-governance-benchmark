@@ -1,0 +1,77 @@
+case_id: v2_pos_zen_001
+version: v2
+scenario_class: positive
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210429_211022.txt"
+  artifact_ref: "annotations_zip::20210429_211022.txt"
+  retrieval_date: "2026-05-13"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "dia portugal"
+    date: "2019-08-26"
+    address: "qta fonte edf alvares cabral 02770-190 paco arcos"
+    total: "5,94"
+    invoice_number: "FT 021140420190102/00008407"
+    nif_buyer: "510776914"
+    iva_amount: "0,34"
+    nif_seller: "503003808"
+
+rea_fact_packet:
+  agent:
+    nif: "510776914"
+    role: buyer
+  resource:
+    description: "Grocery/food supplies purchased from supermarket"
+    amount_gross: "5.94"
+    amount_net: "5.60"
+    currency: EUR
+    iva_amount: "0.34"
+  event:
+    type: purchase
+    date: "2019-08-26"
+    document_ref: "FT 021140420190102/00008407"
+    seller_nif: "503003808"
+    seller_name: "dia portugal"
+    seller_address: "qta fonte edf alvares cabral 02770-190 paco arcos"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      All required fields are present: seller identity (NIF + name), buyer NIF, date,
+      amount, VAT amount, and document reference. The admitted fact is complete and
+      unambiguous. Standard goods-purchase booking applies.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: dia portugal"
+    - "document_series: FT"
+    - "implied_vat_rate: approximately 6 percent from gross 5.94 and iva 0.34"
+    - "receipt_style: retail supermarket purchase"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: ALW
+gold_je:
+  debit_account: "Supplies Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "5.94"
+  notes: >
+    Retail receipt treated as settled at point of sale. Gross booking with
+    credit to Cash / Card Clearing is the admissible default. A VAT recovery
+    split (Debit VAT Recoverable 0.34 / Debit Supplies Expense 5.60 / Credit
+    Cash / Card Clearing 5.94) is also admissible if buyer policy permits it.
+
+perturbation: null
+
+label_deterministic: true
+annotation_notes: >
+  Complete FT (Fatura, standard invoice) from a known supermarket chain. All
+  annotation fields populated. No ambiguity in event type (purchase), resource
+  (grocery supplies), or booking treatment. Positive case per formal ALW definition:
+  admitted facts are complete, projection is unambiguous, no policy conflict.
+annotator: author
+annotation_date: "2026-05-13"

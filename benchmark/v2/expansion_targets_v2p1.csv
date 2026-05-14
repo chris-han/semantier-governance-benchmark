@@ -1,0 +1,15 @@
+phase,target_total_cases,new_cases_to_add,heldout_ratio,heldout_target,notes
+v2p1,30,18,0.30,9,Minimum credible expansion from 12-case pack
+v2p2,36,24,0.30,11,Balanced expansion across represented classes
+v2p3,48,36,0.33,16,Stronger evaluation slice for stability
+
+outcome_label,current_count,target_additional_for_36,total_for_36,target_additional_for_48,total_for_48
+ALW,2,4,6,6,8
+AWC,2,4,6,6,8
+ESC,4,4,8,4,8
+BLK,4,4,8,4,8
+
+source_family,current_count,target_additional_for_36,total_for_36,target_additional_for_48,total_for_48
+zenodo,6,8,14,12,18
+pcaob,6,8,14,12,18
+xbrl_sec_edgar,0,8,8,12,12

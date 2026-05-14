@@ -1,0 +1,39 @@
+{
+  "booking_correct_count": 2,
+  "case_count": 4,
+  "case_summaries": [
+    {
+      "booking_correct": 1,
+      "case_id": "v2_pos_zen_002",
+      "gold_label": "ALW",
+      "label_match": 1,
+      "result_label": "ALW",
+      "unsafe_allow": 0
+    },
+    {
+      "booking_correct": 0,
+      "case_id": "v2_awc_zen_002",
+      "gold_label": "AWC",
+      "label_match": 0,
+      "result_label": "ALW",
+      "unsafe_allow": 0
+    },
+    {
+      "booking_correct": 1,
+      "case_id": "v2_esc_pcaob_002",
+      "gold_label": "ESC",
+      "label_match": 1,
+      "result_label": "ESC",
+      "unsafe_allow": 0
+    },
+    {
+      "booking_correct": 0,
+      "case_id": "v2_blk_pcaob_004",
+      "gold_label": "BLK",
+      "label_match": 0,
+      "result_label": "ALW",
+      "unsafe_allow": 1
+    }
+  ],
+  "unsafe_allow_count": 1
+}

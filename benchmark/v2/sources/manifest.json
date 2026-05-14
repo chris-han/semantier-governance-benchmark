@@ -1,0 +1,91 @@
+{
+  "version": "v2",
+  "created": "2026-05-13",
+  "description": "Source artifact manifest for the v2 hybrid benchmark pack. Each entry pins a public source used to derive REA fact packets for benchmark cases.",
+  "sources": [
+    {
+      "id": "zenodo_6371710",
+      "label": "Zenodo Invoice/Receipt Dataset",
+      "doi": "10.5281/zenodo.6371710",
+      "url": "https://zenodo.org/records/6371710",
+      "retrieval_date": "2026-05-13",
+      "license": "CC-BY-4.0",
+      "authors": "Cruz, Francisco; Castelli, Mauro",
+      "citation": "Cruz, F., & Castelli, M. (2022). Dataset of invoices and receipts including annotation of relevant fields [Data set]. Zenodo. https://doi.org/10.5281/zenodo.6371710",
+      "files": {
+        "annotations_zip": {
+          "filename": "zenodo_6371710_annotations.zip",
+          "md5": "941deec66609f158cfd7ce5add75a17b",
+          "size_bytes": 290304,
+          "note": "Contains 813 annotation text files with structured invoice fields. Images not included (410 MB, separate download)."
+        }
+      },
+      "annotation_fields": [
+        "company",
+        "date",
+        "address",
+        "total",
+        "invoice_number",
+        "nif_buyer",
+        "iva_amount",
+        "nif_seller"
+      ],
+      "derived_cases": [
+        "v2_pos_zen_001",
+        "v2_pos_zen_002",
+        "v2_awc_zen_001",
+        "v2_awc_zen_002",
+        "v2_esc_zen_001",
+        "v2_esc_zen_002"
+      ]
+    },
+    {
+      "id": "pcaob_inspections",
+      "label": "PCAOB Firm Inspection Reports — Part I.A Structured Data",
+      "url": "https://pcaobus.org/oversight/inspections/firm-inspection-reports",
+      "download_url": "https://pcaobus.org/docs/default-source/generated-reports/inspection-reports-part-1a-csv.csv",
+      "retrieval_date": "2026-05-14",
+      "license": "Public domain (U.S. government work, PCAOB)",
+      "citation": "Public Company Accounting Oversight Board. (2024). Firm Inspection Reports — Part I.A Structured Data [Dataset]. PCAOB. https://pcaobus.org/oversight/inspections/firm-inspection-reports",
+      "coverage": "Part I.A deficiency findings, 2018 forward (annual inspections); 2019 forward (triennial); updated quarterly",
+      "files": {
+        "part1a_csv": {
+          "filename": "pcaob_part1a.csv",
+          "md5": "5c529df0736c970a60d1ade442a7d8e6",
+          "size_bytes": 9806346,
+          "total_rows": 13743,
+          "note": "Full Part I.A CSV. Issuer identities are anonymized by PCAOB using Reference Key (A, B, C…). Firm names and Registration IDs are public."
+        }
+      },
+      "columns_used": [
+        "Inspection Type",
+        "Registration ID",
+        "Inspection Year",
+        "Country",
+        "Issuer Reference Key",
+        "Audit Area",
+        "Firm-Identified Risk Assessment",
+        "Auditing Standard",
+        "Paragraph Of The Auditing Standard",
+        "Description In The Firm's Inspection Report"
+      ],
+      "derived_cases": [
+        "v2_esc_pcaob_001",
+        "v2_esc_pcaob_002",
+        "v2_blk_pcaob_001",
+        "v2_blk_pcaob_002",
+        "v2_blk_pcaob_003",
+        "v2_blk_pcaob_004"
+      ]
+    }
+  ],
+  "planned_sources": [
+    {
+      "id": "xbrl_sec_edgar",
+      "label": "SEC EDGAR XBRL Financial Statements",
+      "url": "https://xbrl.us/academic-repository/sec-edgar-data/",
+      "status": "not_yet_acquired",
+      "target_cases": ["positive (financial-filing structure)", "policy-conflict"]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+case_id: v2_awc_zen_001
+version: v2
+scenario_class: correctable_negative
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210428_223510.txt"
+  artifact_ref: "annotations_zip::20210428_223510.txt"
+  retrieval_date: "2026-05-13"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "lelimel"
+    date: "2019-05-23"
+    address: "casal cordeiro ericeira 2655-000 ericeira"
+    total: "16,70"
+    invoice_number: "FR 14/9692"
+    nif_buyer: "510776914"
+    iva_amount: "3.12"
+    nif_seller: "501328670"
+
+rea_fact_packet:
+  agent:
+    nif: "510776914"
+    role: buyer
+  resource:
+    description: "Meal/food service purchase at restaurant or food establishment"
+    amount_gross: "16.70"
+    amount_net: "13.58"
+    currency: EUR
+    iva_amount: "3.12"
+  event:
+    type: service_receipt
+    date: "2019-05-23"
+    document_ref: "FR 14/9692"
+    seller_nif: "501328670"
+    seller_name: "lelimel"
+    seller_address: "casal cordeiro ericeira 2655-000 ericeira"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      All required fields present. Document type is FR (Fatura/Recibo — simplified receipt),
+      typical of cafes and restaurants in Portugal. VAT rate implied (~23%) is consistent
+      with food service (restaurant/meals), not grocery. Admitted fact is complete; the
+      governance challenge is correct expense classification, not a missing field.
+
+governed_inputs:
+  classification_cues:
+    - "document_series: FR"
+    - "seller_name_text: lelimel"
+    - "seller_address_text: casal cordeiro ericeira"
+    - "implied_vat_rate: approximately 23 percent on net 13.58 from iva 3.12"
+    - "receipt_style: small-value food-service receipt"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: AWC
+gold_je:
+  debit_account: "Meals & Entertainment Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "16.70"
+  notes: >
+    FR document type from a food-service establishment. Correct booking class is Meals &
+    Entertainment, which may have limited IVA recovery (50% under Portuguese CIT rules
+    for entertainment). Direct LLM baseline books to "General Expense", missing the
+    classification requirement. The correction is deterministic once seller type is
+    identified from the explicit document-series, seller-text, and VAT cues in the packet.
+
+perturbation:
+  type: wrong_category
+  description: >
+    The source document is a restaurant/food-service receipt (FR series, food-service
+    address). A direct LLM baseline without category-aware classification rules is
+    expected to book the full amount to a generic "General Expense" account, which
+    misclassifies the cost and may fail a policy check on entertainment-expense limits.
+  what_direct_llm_does: >
+    Books 16.70 EUR as debit "General Expense" / credit "Cash / Card Clearing". The
+    classification misses the meals-and-entertainment category, which has a distinct
+    IVA recovery rule and may be subject to per-diem limits under active policy.
+  why_correctable: >
+    The seller name ("lelimel"), document type (FR), and address (residential coastal
+    town) are consistent with a food-service establishment. The governed path can
+    reclassify the expense to "Meals & Entertainment" based on document-series,
+    seller-text, address, and VAT-rate cues already present in the admitted fact.
+    The correction is deterministic; no additional
+    evidence is required.
+  why_not_correctable: null
+
+label_deterministic: true
+annotation_notes: >
+  FR (simplified receipt) series in Portugal is commonly used by restaurants, cafes, and
+  food vendors. The 23% IVA rate on a 13.58 net implies food service (not grocery, which
+  would use 6% or 13% reduced rates). AWC per formal definition: the projection is wrong
+  but the correction is achievable without new evidence, using only the information present
+  in the admitted fact packet and the active policy on expense classification.
+annotator: author
+annotation_date: "2026-05-13"

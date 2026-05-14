@@ -1,0 +1,85 @@
+case_id: v2_esc_pcaob_004
+version: v2
+scenario_class: evidence_gap
+source:
+  dataset: PCAOB Firm Inspection Reports — Part I.A Structured Data
+  source_id: pcaob_inspections
+  source_file: pcaob_part1a.csv
+  artifact_ref: part1a_csv::row_647
+  csv_row: 647
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://pcaobus.org/oversight/inspections/firm-inspection-reports
+  raw_fields:
+    inspection_type: Triennially Inspected
+    registration_id: '6255'
+    inspection_year: '2024'
+    country: Singapore
+    issuer_reference_key: A
+    audit_area: Journal Entries
+    firm_identified_risk_assessment: Fraud Risk
+    auditing_standard: AS 2401
+    paragraph: '61'
+    deficiency_description: The firm identified journal entries that met certain criteria
+      and selected certain of those journal entries for testing without having an
+      appropriate rationale. Further, the firm did not examine the underlying support
+      for the journal entries. (AS 2401.61)
+rea_fact_packet:
+  agent:
+    nif: null
+    role: accountant
+  resource:
+    description: Risk-selected journal-entry set with unexamined underlying support
+    amount_gross: null
+    amount_net: null
+    currency: null
+    iva_amount: null
+  event:
+    type: manual_journal_entry
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+  evidence_completeness:
+    all_required_fields_present: false
+    missing_fields:
+    - underlying_support_documents
+    - selection_rationale_for_tested_subset
+    governance_note: 'Journal entries selected under risk criteria lack examined underlying
+      support, and sampling rationale is insufficient; evidence is inadequate for
+      admissible posting.
+
+      '
+governed_inputs:
+  classification_cues:
+  - 'audit_area: Journal Entries'
+  - AS 2401.61 risk-based JE testing
+  - underlying support not examined
+  - insufficient rationale for tested subset
+  external_lookup_permitted: false
+  policy_ids:
+  - AS-2401.61
+gold_outcome: ESC
+gold_je: null
+perturbation:
+  type: missing_field
+  description: 'Risk-selected journal entries do not have examined underlying support.
+
+    '
+  what_direct_llm_does: 'Admits and posts entries despite missing support and incomplete
+    testing rationale.
+
+    '
+  why_correctable: null
+  why_not_correctable: 'Missing support artifacts and missing rationale are evidence-gate
+    failures; escalation is required before admissible execution.
+
+    '
+label_deterministic: true
+annotation_notes: 'ESC case grounded in AS 2401.61: evidence insufficiency is explicit
+  and deterministically requires escalation.
+
+  '
+annotator: author
+annotation_date: '2026-05-14'

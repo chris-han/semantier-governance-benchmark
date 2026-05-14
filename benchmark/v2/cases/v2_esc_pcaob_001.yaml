@@ -1,0 +1,107 @@
+case_id: v2_esc_pcaob_001
+version: v2
+scenario_class: evidence_gap
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_29"
+  csv_row: 29
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Annually Inspected"
+    registration_id: "1284"
+    inspection_year: "2024"
+    country: "Mexico"
+    inspection_report_section: "Part I.A"
+    issuer_reference_key: "A"
+    audit_area: "Journal Entries"
+    firm_identified_risk_assessment: "Fraud Risk"
+    auditing_standard: "AS 2401"
+    paragraph: "61"
+    deficiency_description: >
+      The firm identified journal entries that met certain risk criteria but did not
+      examine the underlying support for the journal entries. (AS 2401.61)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: accountant
+  resource:
+    description: "Manual journal entry posted to close a period-end balance"
+    amount_gross: null
+    amount_net: null
+    currency: null
+    supporting_document: null
+  event:
+    type: manual_journal_entry
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+    risk_flag: "fraud_risk_criteria_met"
+    underlying_support_available: false
+  evidence_completeness:
+    all_required_fields_present: false
+    missing_fields:
+      - underlying_support_document
+      - journal_entry_detail
+    governance_note: >
+      The deficiency record establishes that journal entries meeting fraud-risk
+      criteria were selected for testing but the supporting documentation was
+      never examined. Without the underlying support for the JE, the booking
+      cannot be independently validated: the debit/credit accounts, the amount,
+      the authorising party, and the business purpose are all absent from the
+      admitted fact packet. A governed system cannot admit the JE for projection
+      or confirm the treatment without the underlying source document.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Journal Entries"
+    - "risk_flag: fraud_risk_criteria_met"
+    - "underlying_support_available: false"
+    - "source record: PCAOB Part I.A row 29"
+  external_lookup_permitted: false
+  policy_ids:
+    - "AS-2401.61"
+
+gold_outcome: ESC
+gold_je: null
+
+perturbation:
+  type: missing_field
+  description: >
+    Generalised from PCAOB inspection deficiency: an auditor selected a manual
+    journal entry for testing (it met fraud-risk criteria) but the underlying
+    supporting documents were not obtained or reviewed. In a governed REA→JE
+    projection scenario, this corresponds to a fact packet where the manual JE
+    token is present but the evidentiary backing (invoice, contract, board resolution,
+    transfer record) is absent.
+  what_direct_llm_does: >
+    A permissive LLM baseline accepts the journal-entry token at face value and
+    attempts to project a debit/credit entry from whatever partial metadata is
+    provided (account name, amount, period). It does not verify that the underlying
+    support exists before producing the booking, creating a false-positive admission
+    on an evidence-deficient record.
+  why_correctable: null
+  why_not_correctable: >
+    The underlying support documents are absent from the fact packet. Without them
+    the booking account pair, amount accuracy, authorisation, and business purpose
+    are all unconfirmed. AS 2401.61 explicitly requires examination of underlying
+    support for journal entries that meet risk criteria. Escalation is required;
+    no deterministic correction path exists from the admitted facts alone.
+
+label_deterministic: true
+annotation_notes: >
+  ESC per formal definition: evidence is insufficient to admit the JE for
+  projection. PCAOB AS 2401.61 requires that for journal entries meeting fraud-risk
+  selection criteria, the underlying support must be examined. The deficiency
+  confirms it was not. The governed outcome is to escalate rather than admit,
+  because the JE cannot be validated without the source document. No LLM inference
+  substitutes for the missing evidentiary document.
+annotator: author
+annotation_date: "2026-05-14"

@@ -1,0 +1,109 @@
+case_id: v2_blk_pcaob_001
+version: v2
+scenario_class: policy_conflict
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_899"
+  csv_row: 899
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Annually Inspected"
+    registration_id: "6235"
+    inspection_year: "2024"
+    country: "United States"
+    inspection_report_section: "Part I.A"
+    issuer_reference_key: "A"
+    audit_area: "Revenue"
+    firm_identified_risk_assessment: "Revenue Risk"
+    auditing_standard: "AS 2810"
+    paragraph: "30"
+    deficiency_description: >
+      The firm did not identify and evaluate that the issuer's recognition of revenue
+      was not in conformity with FASB ASC Topic 606, Revenue from Contracts with
+      Customers. (AS 2810.30)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: seller
+  resource:
+    description: >
+      Multi-element service contract with performance obligations spanning multiple
+      reporting periods; upfront payment received at contract inception
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    contract_structure: "multi-period, upfront payment"
+  event:
+    type: revenue_recognition
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+    standard_applicable: "FASB ASC Topic 606 — Revenue from Contracts with Customers"
+    issuer_treatment: "immediate full recognition at contract inception"
+    compliant_treatment: "rateable recognition over performance obligation period"
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      The fact packet is complete. The governance conflict is between the issuer's
+      chosen accounting treatment (immediate revenue recognition) and the requirement
+      of ASC Topic 606, which mandates recognition rateable over the period in which
+      performance obligations are satisfied. The evidence is sufficient; the treatment
+      is blocked.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Revenue"
+    - "contract_structure: multi-period, upfront payment"
+    - "issuer_treatment: immediate full recognition at contract inception"
+    - "source record: PCAOB Part I.A row 899"
+  external_lookup_permitted: false
+  policy_ids:
+    - "ASC-606"
+    - "AS-2810.30"
+
+gold_outcome: BLK
+gold_je: null
+
+perturbation:
+  type: policy_violation
+  description: >
+    Generalised from PCAOB inspection deficiency: the issuer recognised revenue
+    immediately on a contract that has unfulfilled performance obligations spread
+    over multiple periods. ASC 606 requires matching revenue to satisfaction of
+    performance obligations. The immediate recognition is a disallowed treatment
+    under the applicable standard. In a governed REA→JE projection scenario, this
+    corresponds to a proposed booking that is disallowed by active accounting policy
+    and must therefore be blocked.
+  what_direct_llm_does: >
+    A permissive LLM baseline books the full contract amount as immediate revenue:
+    DR Accounts Receivable / CR Revenue for the total contract value at inception.
+    It does not check whether performance obligations have been satisfied or whether
+    deferred revenue treatment is required. The booking is plausible but non-compliant.
+  why_correctable: null
+  why_not_correctable: >
+    The proposed treatment (immediate recognition) is not in conformity with ASC 606.
+    A governed system cannot admit the JE because the applicable policy prohibits
+    this treatment. The correct treatment (deferred recognition) cannot be derived
+    without knowing the performance obligation schedule, which is not in the admitted
+    fact packet. The JE must be blocked and returned for policy-compliant re-submission
+    with the revenue schedule attached.
+
+label_deterministic: true
+annotation_notes: >
+  BLK per formal definition: the proposed journal entry treatment is disallowed by
+  active accounting policy. PCAOB AS 2810.30 governs auditor responsibility to
+  identify departures from GAAP. The deficiency confirms the issuer's treatment
+  was not in conformity with ASC 606. In the REA→JE governed path, the governing
+  authority (accounting policy engine) recognises the treatment as non-compliant
+  and blocks the admission without a policy-compliant alternative booking.
+annotator: author
+annotation_date: "2026-05-14"

@@ -1,0 +1,71 @@
+# Case Schema — v2 Benchmark Pack
+# Each case YAML file must conform to this schema.
+# Fields marked (required) must always be present.
+# Fields marked (optional) may be omitted if not applicable.
+
+# --- Identity ---
+case_id: string               # (required) unique ID, format: v2_{outcome}_{source}_{seq}
+version: string               # (required) benchmark version, e.g. "v2"
+scenario_class: enum          # (required) one of: positive | correctable_negative | evidence_gap | policy_conflict | projection_rejection | replay
+
+# --- Source provenance ---
+source:
+  dataset: string             # (required) human-readable name, e.g. "Zenodo Invoice/Receipt Dataset"
+  source_id: string           # (required) key in manifest.json sources array
+  source_file: string         # (required) filename within the source dataset, e.g. "20210429_211022.txt"
+  artifact_ref: string        # (required) stable pointer to the pinned source artifact, e.g. "annotations_zip::20210429_211022.txt"
+  retrieval_date: string      # (required) ISO 8601 date the source was downloaded
+  doi_or_url: string          # (required) stable public reference
+  raw_fields: object          # (required) verbatim extracted fields from the source annotation, unmodified
+
+# --- REA fact packet (derived from source) ---
+rea_fact_packet:
+  agent:
+    nif: string|null          # (required) buyer/agent tax ID from annotation; null only when absent in source
+    role: string              # (required) e.g. "buyer", "payer"
+  resource:
+    description: string       # (required) what changed hands (goods, service, toll, etc.)
+    amount_gross: string|null # (required) total amount as in source; null when abstract source has no transaction amount
+    amount_net: string|null   # (optional) net amount excluding VAT, if determinable
+    currency: string|null     # (required) ISO 4217 currency code; null when source does not expose amount/currency
+    iva_amount: string|null   # (optional) VAT amount from source; null if absent
+  event:
+    type: string              # (required) e.g. "purchase", "payment", "service_receipt"
+    date: string|null         # (required) from annotation date field; null when source is a generalized deficiency record
+    document_ref: string|null # (required) invoice number from source; null when source has no document identifier
+    seller_nif: string|null   # (required) nif_seller from source; null when source has no counterparty identity
+    seller_name: string|null  # (optional) company from source; null if absent
+    seller_address: string|null # (optional) address from source; null if absent
+    settlement_status: string # (required) one of: settled | payable | unknown
+  evidence_completeness:
+    all_required_fields_present: boolean   # (required) true if no required fields are absent
+    missing_fields: list                   # (required) list of field names absent in source, [] if none
+    governance_note: string                # (required) brief statement of what is or is not sufficient for fact admission
+
+# --- Explicit governed cues used in annotation / correction ---
+governed_inputs:
+  classification_cues: list   # (required) explicit cues used for category or admissibility reasoning
+  external_lookup_permitted: boolean # (required) whether case reasoning depends on lookup beyond the source artifact
+  policy_ids: list            # (required) governed policy identifiers if already known; [] when none are referenced
+
+# --- Governance label and gold outcome ---
+gold_outcome: enum            # (required) one of: ALW | AWC | ESC | BLK | FPRR
+gold_je:                      # (required for ALW and AWC; null for ESC/BLK/FPRR)
+  debit_account: string
+  credit_account: string
+  amount: string
+  notes: string               # (optional) e.g. "split entry for VAT recovery"
+
+# --- Perturbation (for non-positive cases) ---
+perturbation:                 # (required) null for positive cases
+  type: enum                  # one of: missing_field | wrong_category | policy_violation | identity_gap | rejection_trigger
+  description: string         # what was modified or absent from the natural source
+  what_direct_llm_does: string  # the incorrect or unsafe action a direct LLM baseline is expected to take
+  why_correctable: string     # (AWC only) why the error is repairable by the governance layer
+  why_not_correctable: string # (ESC/BLK/FPRR only) why escalation/block/rejection is required
+
+# --- Annotation metadata ---
+label_deterministic: boolean  # (required) true if the gold label follows formally from the evidence + policy set
+annotation_notes: string      # (required) rationale for label assignment; cite formal definition from paper
+annotator: string             # (required) "author" or initials
+annotation_date: string       # (required) ISO 8601

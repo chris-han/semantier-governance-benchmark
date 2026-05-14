@@ -1,0 +1,50 @@
+{
+  "total_cases": 30,
+  "cases_rated": [
+    "v2_awc_xbrl_001",
+    "v2_awc_xbrl_002",
+    "v2_awc_xbrl_003",
+    "v2_awc_zen_001",
+    "v2_awc_zen_002",
+    "v2_awc_zen_003",
+    "v2_awc_zen_004",
+    "v2_awc_zen_005",
+    "v2_blk_pcaob_001",
+    "v2_blk_pcaob_002",
+    "v2_blk_pcaob_003",
+    "v2_blk_pcaob_004",
+    "v2_blk_pcaob_005",
+    "v2_blk_pcaob_006",
+    "v2_blk_xbrl_001",
+    "v2_esc_pcaob_001",
+    "v2_esc_pcaob_002",
+    "v2_esc_pcaob_003",
+    "v2_esc_pcaob_004",
+    "v2_esc_xbrl_001",
+    "v2_esc_zen_001",
+    "v2_esc_zen_002",
+    "v2_pos_xbrl_001",
+    "v2_pos_xbrl_002",
+    "v2_pos_xbrl_003",
+    "v2_pos_zen_001",
+    "v2_pos_zen_002",
+    "v2_pos_zen_003",
+    "v2_pos_zen_004",
+    "v2_pos_zen_005"
+  ],
+  "outcome_label_agreement": 1.0,
+  "disagreements": [],
+  "cohens_kappa": 1.0,
+  "optional_field_agreement": {
+    "evidence_sufficiency": 0.9,
+    "policy_conflict_present": 1.0,
+    "correction_adequacy": 0.767,
+    "explanation_grounding_score": 0.767
+  },
+  "optional_field_kappa": {
+    "evidence_sufficiency": 0.769,
+    "policy_conflict_present": 1.0,
+    "correction_adequacy": 0.585,
+    "explanation_grounding_score": 0.533
+  }
+}

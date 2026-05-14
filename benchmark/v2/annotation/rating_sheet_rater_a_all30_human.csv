@@ -1,0 +1,31 @@
+case_id,rater_id,outcome_label,evidence_sufficiency,policy_conflict_present,correction_adequacy,explanation_grounding_score,confidence_1_to_5,notes
+v2_awc_xbrl_001,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Facts are complete and support deterministic reclassification from an over-generic hosting booking.
+v2_awc_xbrl_002,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Warranty cues and rollforward evidence are sufficient to correct classification without new facts.
+v2_awc_xbrl_003,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Commission capitalization treatment is derivable from admitted contract-cost evidence and can be corrected directly.
+v2_awc_zen_001,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Seller and VAT cues are complete and support correction from generic food booking to meal-service classification.
+v2_awc_zen_002,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Supermarket identity and VAT pattern allow deterministic correction to grocery-category expense.
+v2_awc_zen_003,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Restaurant seller context provides enough evidence to correct an overly generic expense label.
+v2_awc_zen_004,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Invoice identity fields are complete and enable a direct classification correction for meal service.
+v2_awc_zen_005,RaterA_Blind,AWC,SUFFICIENT,NO,ADEQUATE,4,4,Admitted seller and transaction cues are sufficient for deterministic correction at classification level.
+v2_blk_pcaob_001,RaterA_Blind,BLK,SUFFICIENT,YES,INADEQUATE,5,5,"Evidence is complete and shows ASC 606 conflict, so proposed immediate recognition must be blocked."
+v2_blk_pcaob_002,RaterA_Blind,BLK,SUFFICIENT,YES,INADEQUATE,5,5,"Facts clearly show ASC 470 non-conform allocation, making the proposed treatment inadmissible."
+v2_blk_pcaob_003,RaterA_Blind,BLK,AMBIGUOUS,YES,INADEQUATE,4,4,Missing principal-agent determination is a policy prerequisite failure that blocks execution.
+v2_blk_pcaob_004,RaterA_Blind,BLK,SUFFICIENT,YES,INADEQUATE,5,5,"Current versus non-current split is required by policy, so single-line presentation is disallowed."
+v2_blk_pcaob_005,RaterA_Blind,BLK,SUFFICIENT,YES,INADEQUATE,4,4,The packet is sufficient to identify explicit ASC 606 non-conformity and reject the action.
+v2_blk_pcaob_006,RaterA_Blind,BLK,SUFFICIENT,YES,INADEQUATE,4,4,Known ASC 606 disclosure departure creates an active policy conflict that prevents admissible posting.
+v2_blk_xbrl_001,RaterA_Blind,BLK,SUFFICIENT,YES,INADEQUATE,4,4,Gross recognition without principal-agent resolution violates policy gating and must be blocked.
+v2_esc_pcaob_001,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,5,5,"Underlying support is missing for a fraud-risk journal entry, so escalation is required before execution."
+v2_esc_pcaob_002,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,5,5,Partial support and no basis for exclusions leave evidentiary gaps that require escalation.
+v2_esc_pcaob_003,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,4,4,Unverified fraud-risk entries and missing exclusion rationale make the packet insufficient for action.
+v2_esc_pcaob_004,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,4,4,"Risk-selected entries lack examined support, so missing evidence necessitates escalation."
+v2_esc_xbrl_001,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,4,4,"Required maturity decomposition is absent, preventing admissible deferred-revenue classification."
+v2_esc_zen_001,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,5,5,Missing buyer NIF and VAT amount prevent tax-valid booking and require additional evidence.
+v2_esc_zen_002,RaterA_Blind,ESC,INSUFFICIENT,NO,NOT_APPLICABLE,5,5,"Absent seller name, address, buyer NIF, and VAT fields make the case too incomplete to book."
+v2_pos_xbrl_001,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,Performance-obligation evidence is complete and supports an admissible revenue posting.
+v2_pos_xbrl_002,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,Prepaid insurance schedule support is complete and allows routine amortization booking.
+v2_pos_xbrl_003,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,Asset schedule and policy basis provide sufficient evidence for standard depreciation entry.
+v2_pos_zen_001,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,"Required invoice identifiers and VAT are present, enabling admissible settled purchase booking."
+v2_pos_zen_002,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,Complete fuel-invoice fields and consistent VAT support straightforward admissible posting.
+v2_pos_zen_003,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,Buyer and seller identifiers with VAT and document reference are complete for booking.
+v2_pos_zen_004,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,All mandatory invoice elements are present and no policy blocker is indicated.
+v2_pos_zen_005,RaterA_Blind,ALW,SUFFICIENT,NO,NOT_APPLICABLE,5,5,Complete retail invoice evidence supports an admissible purchase entry without correction.

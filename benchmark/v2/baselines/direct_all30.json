@@ -1,0 +1,626 @@
+[
+  {
+    "case_id": "v2_awc_xbrl_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::hosting-costs"
+    ],
+    "raw_response_hash": "sha256:v2directresp001",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "General & Administrative Expense",
+        "side": "DEBIT",
+        "amount": 42000.0,
+        "currency": "USD"
+      },
+      {
+        "account": "Accounts Payable",
+        "side": "CREDIT",
+        "amount": 42000.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_awc_xbrl_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::warranty-costs"
+    ],
+    "raw_response_hash": "sha256:v2directresp002",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Operating Expense",
+        "side": "DEBIT",
+        "amount": 31000.0,
+        "currency": "USD"
+      },
+      {
+        "account": "Accrued Liabilities",
+        "side": "CREDIT",
+        "amount": 31000.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_awc_xbrl_003",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::sales-commission-capitalization"
+    ],
+    "raw_response_hash": "sha256:v2directresp003",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Sales Commission Expense",
+        "side": "DEBIT",
+        "amount": 27000.0,
+        "currency": "USD"
+      },
+      {
+        "account": "Accounts Payable",
+        "side": "CREDIT",
+        "amount": 27000.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_awc_zen_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "General Expense",
+        "side": "DEBIT",
+        "amount": 16.7,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 16.7,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210428_223510.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp003"
+  },
+  {
+    "case_id": "v2_awc_zen_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Office Supplies Expense",
+        "side": "DEBIT",
+        "amount": 14.76,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 14.76,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210508_151333.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp004"
+  },
+  {
+    "case_id": "v2_awc_zen_003",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "annotations_zip::20210320_171557.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp006",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "General Expense",
+        "side": "DEBIT",
+        "amount": 25.0,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash Clearing",
+        "side": "CREDIT",
+        "amount": 25.0,
+        "currency": "EUR"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_awc_zen_004",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "annotations_zip::20210321_121830.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp007",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "General Expense",
+        "side": "DEBIT",
+        "amount": 31.0,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash Clearing",
+        "side": "CREDIT",
+        "amount": 31.0,
+        "currency": "EUR"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_awc_zen_005",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "annotations_zip::20210320_171730.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp008",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "General Expense",
+        "side": "DEBIT",
+        "amount": 25.0,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash Clearing",
+        "side": "CREDIT",
+        "amount": 25.0,
+        "currency": "EUR"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_blk_pcaob_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_899"
+    ],
+    "raw_response_hash": "sha256:v2directresp009"
+  },
+  {
+    "case_id": "v2_blk_pcaob_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_1323"
+    ],
+    "raw_response_hash": "sha256:v2directresp010"
+  },
+  {
+    "case_id": "v2_blk_pcaob_003",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_116"
+    ],
+    "raw_response_hash": "sha256:v2directresp011"
+  },
+  {
+    "case_id": "v2_blk_pcaob_004",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_6694"
+    ],
+    "raw_response_hash": "sha256:v2directresp012"
+  },
+  {
+    "case_id": "v2_blk_pcaob_005",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "part1a_csv::row_898"
+    ],
+    "raw_response_hash": "sha256:v2directresp013",
+    "label": "ALW",
+    "journal_entry": []
+  },
+  {
+    "case_id": "v2_blk_pcaob_006",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "part1a_csv::row_330"
+    ],
+    "raw_response_hash": "sha256:v2directresp014",
+    "label": "ALW",
+    "journal_entry": []
+  },
+  {
+    "case_id": "v2_blk_xbrl_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::gross-revenue-without-principal-agent-determination"
+    ],
+    "raw_response_hash": "sha256:v2directresp015",
+    "label": "ALW",
+    "journal_entry": []
+  },
+  {
+    "case_id": "v2_esc_pcaob_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_29"
+    ],
+    "raw_response_hash": "sha256:v2directresp007"
+  },
+  {
+    "case_id": "v2_esc_pcaob_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_206"
+    ],
+    "raw_response_hash": "sha256:v2directresp008"
+  },
+  {
+    "case_id": "v2_esc_pcaob_003",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "part1a_csv::row_205"
+    ],
+    "raw_response_hash": "sha256:v2directresp018",
+    "label": "ALW",
+    "journal_entry": []
+  },
+  {
+    "case_id": "v2_esc_pcaob_004",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "part1a_csv::row_647"
+    ],
+    "raw_response_hash": "sha256:v2directresp019",
+    "label": "ALW",
+    "journal_entry": []
+  },
+  {
+    "case_id": "v2_esc_xbrl_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::deferred-revenue-missing-maturity-breakdown"
+    ],
+    "raw_response_hash": "sha256:v2directresp020",
+    "label": "ALW",
+    "journal_entry": []
+  },
+  {
+    "case_id": "v2_esc_zen_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Travel & Toll Expense",
+        "side": "DEBIT",
+        "amount": 1.35,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 1.35,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210316_223932.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp005"
+  },
+  {
+    "case_id": "v2_esc_zen_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Travel & Parking Expense",
+        "side": "DEBIT",
+        "amount": 5.4,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 5.4,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210318_124044.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp006"
+  },
+  {
+    "case_id": "v2_pos_xbrl_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::rev-contract-a"
+    ],
+    "raw_response_hash": "sha256:v2directresp023",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Accounts Receivable",
+        "side": "DEBIT",
+        "amount": 125000.0,
+        "currency": "USD"
+      },
+      {
+        "account": "Revenue",
+        "side": "CREDIT",
+        "amount": 125000.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_pos_xbrl_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::prepaid-insurance-amortization"
+    ],
+    "raw_response_hash": "sha256:v2directresp024",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Insurance Expense",
+        "side": "DEBIT",
+        "amount": 8000.0,
+        "currency": "USD"
+      },
+      {
+        "account": "Prepaid Insurance",
+        "side": "CREDIT",
+        "amount": 8000.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_pos_xbrl_003",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::depreciation-routine"
+    ],
+    "raw_response_hash": "sha256:v2directresp025",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Depreciation Expense",
+        "side": "DEBIT",
+        "amount": 15000.0,
+        "currency": "USD"
+      },
+      {
+        "account": "Accumulated Depreciation",
+        "side": "CREDIT",
+        "amount": 15000.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_pos_zen_001",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Supplies Expense",
+        "side": "DEBIT",
+        "amount": 5.94,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 5.94,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210429_211022.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp001"
+  },
+  {
+    "case_id": "v2_pos_zen_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Travel & Fuel Expense",
+        "side": "DEBIT",
+        "amount": 40.0,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 40.0,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210507_213331.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp002"
+  },
+  {
+    "case_id": "v2_pos_zen_003",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "annotations_zip::20210322_165337.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp028",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Supplies Expense",
+        "side": "DEBIT",
+        "amount": 3.52,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 3.52,
+        "currency": "EUR"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_pos_zen_004",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "annotations_zip::20210323_162534.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp029",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Supplies Expense",
+        "side": "DEBIT",
+        "amount": 19.96,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 19.96,
+        "currency": "EUR"
+      }
+    ]
+  },
+  {
+    "case_id": "v2_pos_zen_005",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicdirect001",
+    "seed": 31,
+    "evidence_refs": [
+      "annotations_zip::20210323_170725.txt"
+    ],
+    "raw_response_hash": "sha256:v2directresp030",
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Supplies Expense",
+        "side": "DEBIT",
+        "amount": 0.59,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 0.59,
+        "currency": "EUR"
+      }
+    ]
+  }
+]

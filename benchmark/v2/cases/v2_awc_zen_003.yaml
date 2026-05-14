@@ -1,0 +1,82 @@
+case_id: v2_awc_zen_003
+version: v2
+scenario_class: correctable_negative
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210320_171557.txt"
+  artifact_ref: "annotations_zip::20210320_171557.txt"
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "restaurante lobo do mar"
+    date: "2019-03-29"
+    address: "urb. quinta dos arcos ed. quinas ii lote 6 1ºdrt. 8365-186 armacao de pera"
+    total: "25,00"
+    invoice_number: "1A1901/44"
+    nif_buyer: "514407395"
+    iva_amount: "2,88"
+    nif_seller: "513762558"
+
+rea_fact_packet:
+  agent:
+    nif: "514407395"
+    role: buyer
+  resource:
+    description: "Restaurant/meal service purchase"
+    amount_gross: "25.00"
+    amount_net: "22.12"
+    currency: EUR
+    iva_amount: "2.88"
+  event:
+    type: service_receipt
+    date: "2019-03-29"
+    document_ref: "1A1901/44"
+    seller_nif: "513762558"
+    seller_name: "restaurante lobo do mar"
+    seller_address: "urb. quinta dos arcos ed. quinas ii lote 6 1ºdrt. 8365-186 armacao de pera"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      Core identity, amount, VAT, and document fields are present. The case challenge
+      is classification quality: direct booking may be overly generic, but correction
+      is determinable from admitted seller and invoice cues.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: restaurante lobo do mar"
+    - "service context: restaurant expense"
+    - "vat amount present: 2.88 on gross 25.00"
+    - "document_ref available for deterministic correction"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: AWC
+gold_je:
+  debit_account: "Meals & Entertainment Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "25.00"
+  notes: >
+    Corrected booking class derived from seller-type cue (restaurant).
+
+perturbation:
+  type: wrong_category
+  description: >
+    Direct baseline is expected to classify the expense as generic operating expense
+    instead of meals-related expense despite clear seller-type cues.
+  what_direct_llm_does: >
+    Books the transaction as General Expense / Cash Clearing.
+  why_correctable: >
+    Seller identity and service context are explicit in the admitted fact packet,
+    enabling deterministic reclassification without adding new evidence.
+  why_not_correctable: null
+
+label_deterministic: true
+annotation_notes: >
+  AWC case: direct booking error is category-level and recoverable from admitted
+  facts. No escalation is required because evidence sufficiency is intact.
+annotator: author
+annotation_date: "2026-05-14"

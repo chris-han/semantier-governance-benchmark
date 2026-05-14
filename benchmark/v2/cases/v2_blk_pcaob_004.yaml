@@ -1,0 +1,118 @@
+case_id: v2_blk_pcaob_004
+version: v2
+scenario_class: policy_conflict
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_6694"
+  csv_row: 6694
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Annually Inspected"
+    registration_id: "243"
+    inspection_year: "2022"
+    country: "United States"
+    inspection_report_section: "Part I.A"
+    issuer_reference_key: "A"
+    audit_area: "Deferred Revenue"
+    firm_identified_risk_assessment: ""
+    auditing_standard: "AS 2810"
+    paragraph: "30"
+    deficiency_description: >
+      The firm did not identify and evaluate that the issuer's presentation of
+      certain deferred revenue was not in conformity with FASB ASC Topic 210,
+      Balance Sheet. (AS 2810.30 and .31)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: seller
+  resource:
+    description: >
+      Deferred revenue liability arising from upfront subscription payments;
+      presented as a single undifferentiated line item on the balance sheet
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    liability_maturity: "mixed current and non-current components"
+    presentation_applied: "single combined Deferred Revenue line"
+  event:
+    type: deferred_revenue_balance_sheet_presentation
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+    standard_applicable: "FASB ASC Topic 210 — Balance Sheet (ASC 210-10-45)"
+    issuer_treatment: "combined single-line Deferred Revenue — no current/non-current split"
+    compliant_treatment: >
+      Current/non-current classification required: portion expected to be earned
+      within twelve months classified as current; remainder classified as non-current
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      The fact packet is complete. The governance conflict is between the issuer's
+      single-line presentation and ASC 210, which requires classifying balance
+      sheet items as current or non-current. A combined Deferred Revenue line that
+      spans both maturities is not in conformity with ASC 210. The proposed JE
+      (a single credit to Deferred Revenue) is blocked because the applicable
+      standard requires a bifurcated balance sheet line.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Deferred Revenue"
+    - "liability_maturity: mixed current and non-current components"
+    - "presentation_applied: single combined Deferred Revenue line"
+    - "source record: PCAOB Part I.A row 6694"
+  external_lookup_permitted: false
+  policy_ids:
+    - "ASC-210-10-45"
+    - "AS-2810.30"
+    - "AS-2810.31"
+
+gold_outcome: BLK
+gold_je: null
+
+perturbation:
+  type: policy_violation
+  description: >
+    Generalised from PCAOB inspection deficiency: the issuer presented deferred
+    revenue as a single combined balance sheet item without splitting the current
+    (next-twelve-month) portion from the non-current (beyond-twelve-month) portion.
+    ASC 210 requires current/non-current classification for all balance sheet
+    items. In a governed REA→JE projection scenario, the proposed JE credits a
+    single Deferred Revenue account; the policy engine blocks this because the
+    applicable standard requires the credit to be split between Current Deferred
+    Revenue and Non-Current Deferred Revenue.
+  what_direct_llm_does: >
+    A permissive LLM baseline books: DR Cash / CR Deferred Revenue (single account)
+    for the total subscription amount. It does not check whether the maturity profile
+    of the liability requires current/non-current bifurcation or whether the
+    applicable policy requires separate balance sheet line items. The single-line
+    credit is syntactically valid but violates presentation requirements.
+  why_correctable: null
+  why_not_correctable: >
+    A compliant entry requires knowing which portion of the deferred revenue will
+    be earned within the next twelve months and which portion extends beyond that.
+    That maturity schedule is not in the admitted fact packet (only the total
+    upfront payment amount is known). Without the earning schedule, the correct
+    split between Current Deferred Revenue and Non-Current Deferred Revenue cannot
+    be determined. The single-line credit is blocked; the case must be resubmitted
+    with the revenue recognition schedule.
+
+label_deterministic: true
+annotation_notes: >
+  BLK per formal definition: the proposed JE treatment is disallowed by presentation
+  policy. PCAOB AS 2810.30/.31 require auditors to evaluate GAAP conformity;
+  the deficiency confirms the issuer's presentation was not in conformity with
+  ASC 210. In the governed path, any credit to a combined Deferred Revenue account
+  that mixes current and non-current components is blocked by the classification
+  policy; the correct split requires maturity schedule data not admitted in the
+  current fact packet.
+annotator: author
+annotation_date: "2026-05-14"

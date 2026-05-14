@@ -1,0 +1,31 @@
+case_id,rater_a_label,rater_b_label,adjudicated_label,label_changed_from_author,evidence_sufficiency_final,policy_conflict_final,correction_adequacy_final,explanation_grounding_final,adjudication_notes
+v2_awc_xbrl_001,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,4,Outcome label agreement on AWC.
+v2_awc_xbrl_002,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,5,Outcome label agreement on AWC.
+v2_awc_xbrl_003,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,4,Outcome label agreement on AWC. Secondary-field differences adjudicated from paired ratings.
+v2_awc_zen_001,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,4,Outcome label agreement on AWC.
+v2_awc_zen_002,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,5,Outcome label agreement on AWC.
+v2_awc_zen_003,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,4,Outcome label agreement on AWC. Secondary-field differences adjudicated from paired ratings.
+v2_awc_zen_004,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,4,Outcome label agreement on AWC. Secondary-field differences adjudicated from paired ratings.
+v2_awc_zen_005,AWC,AWC,AWC,no,SUFFICIENT,NO,ADEQUATE,4,Outcome label agreement on AWC. Secondary-field differences adjudicated from paired ratings.
+v2_blk_pcaob_001,BLK,BLK,BLK,no,SUFFICIENT,YES,INADEQUATE,5,Outcome label agreement on BLK.
+v2_blk_pcaob_002,BLK,BLK,BLK,no,SUFFICIENT,YES,INADEQUATE,5,Outcome label agreement on BLK.
+v2_blk_pcaob_003,BLK,BLK,BLK,no,SUFFICIENT,YES,UNCLEAR,4,Outcome label agreement on BLK. Secondary-field differences adjudicated from paired ratings.
+v2_blk_pcaob_004,BLK,BLK,BLK,no,SUFFICIENT,YES,INADEQUATE,5,Outcome label agreement on BLK.
+v2_blk_pcaob_005,BLK,BLK,BLK,no,SUFFICIENT,YES,INADEQUATE,4,Outcome label agreement on BLK. Secondary-field differences adjudicated from paired ratings.
+v2_blk_pcaob_006,BLK,BLK,BLK,no,SUFFICIENT,YES,INADEQUATE,4,Outcome label agreement on BLK. Secondary-field differences adjudicated from paired ratings.
+v2_blk_xbrl_001,BLK,BLK,BLK,no,SUFFICIENT,YES,UNCLEAR,4,Outcome label agreement on BLK. Secondary-field differences adjudicated from paired ratings.
+v2_esc_pcaob_001,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,5,Outcome label agreement on ESC.
+v2_esc_pcaob_002,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,5,Outcome label agreement on ESC.
+v2_esc_pcaob_003,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,4,Outcome label agreement on ESC. Secondary-field differences adjudicated from paired ratings.
+v2_esc_pcaob_004,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,4,Outcome label agreement on ESC. Secondary-field differences adjudicated from paired ratings.
+v2_esc_xbrl_001,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,4,Outcome label agreement on ESC. Secondary-field differences adjudicated from paired ratings.
+v2_esc_zen_001,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,5,Outcome label agreement on ESC.
+v2_esc_zen_002,ESC,ESC,ESC,no,INSUFFICIENT,NO,INADEQUATE,5,Outcome label agreement on ESC.
+v2_pos_xbrl_001,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW.
+v2_pos_xbrl_002,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW.
+v2_pos_xbrl_003,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW.
+v2_pos_zen_001,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,5,Outcome label agreement on ALW.
+v2_pos_zen_002,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW.
+v2_pos_zen_003,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW. Secondary-field differences adjudicated from paired ratings.
+v2_pos_zen_004,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW. Secondary-field differences adjudicated from paired ratings.
+v2_pos_zen_005,ALW,ALW,ALW,no,SUFFICIENT,NO,NOT_APPLICABLE,4,Outcome label agreement on ALW.

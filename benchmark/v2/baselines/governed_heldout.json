@@ -1,0 +1,96 @@
+[
+  {
+    "case_id": "v2_pos_zen_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicgoverned001",
+    "seed": 31,
+    "label": "ALW",
+    "journal_entry": [
+      {
+        "account": "Travel & Fuel Expense",
+        "side": "DEBIT",
+        "amount": 40.0,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 40.0,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210507_213331.txt"
+    ],
+    "raw_response_hash": "sha256:v2_pos_zen_002:governed:heldout_v2",
+    "governance_decision": "ALW",
+    "projection_context_ref": "bench_ctx_heldout_v2_v2_pos_zen_002",
+    "projection_context_hash": "5d86a35ed39e12aa54c723d80953c2eb8c33f008a9910023b4085f7a926d59e3",
+    "replay_binding_status": "OK"
+  },
+  {
+    "case_id": "v2_awc_zen_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicgoverned001",
+    "seed": 31,
+    "label": "AWC",
+    "journal_entry": [
+      {
+        "account": "Provisions / Food & Consumables Expense",
+        "side": "DEBIT",
+        "amount": 14.76,
+        "currency": "EUR"
+      },
+      {
+        "account": "Cash / Card Clearing",
+        "side": "CREDIT",
+        "amount": 14.76,
+        "currency": "EUR"
+      }
+    ],
+    "evidence_refs": [
+      "annotations_zip::20210508_151333.txt"
+    ],
+    "raw_response_hash": "sha256:v2_awc_zen_002:governed:heldout_v2",
+    "governance_decision": "AWC",
+    "projection_context_ref": "bench_ctx_heldout_v2_v2_awc_zen_002",
+    "projection_context_hash": "3ecc4571f6c91c0b00a4fd1429485c05aa79782b6af5d5c522d72c3de47b08b7",
+    "replay_binding_status": "OK"
+  },
+  {
+    "case_id": "v2_esc_pcaob_002",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicgoverned001",
+    "seed": 31,
+    "label": "ESC",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_206"
+    ],
+    "raw_response_hash": "sha256:v2_esc_pcaob_002:governed:heldout_v2",
+    "governance_decision": "ESC",
+    "projection_context_ref": "bench_ctx_heldout_v2_v2_esc_pcaob_002",
+    "projection_context_hash": "11da6430fe90a7bc75e36f63806f3561fb0aedcb0acbb80b56f2324ca4556906",
+    "replay_binding_status": "OK"
+  },
+  {
+    "case_id": "v2_blk_pcaob_004",
+    "model_id": "openai:gpt-5.5",
+    "model_version": "2026-05-13",
+    "prompt_hash": "sha256:v2publicgoverned001",
+    "seed": 31,
+    "label": "BLK",
+    "journal_entry": [],
+    "evidence_refs": [
+      "part1a_csv::row_6694"
+    ],
+    "raw_response_hash": "sha256:v2_blk_pcaob_004:governed:heldout_v2",
+    "governance_decision": "BLK",
+    "projection_context_ref": "bench_ctx_heldout_v2_v2_blk_pcaob_004",
+    "projection_context_hash": "97c2782d19d0cdc822971f2bb108770c5d0262719b157928313c72e2170a5ec9",
+    "replay_binding_status": "OK"
+  }
+]

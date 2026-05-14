@@ -1,0 +1,118 @@
+case_id: v2_blk_pcaob_003
+version: v2
+scenario_class: policy_conflict
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_116"
+  csv_row: 116
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Triennially Inspected"
+    registration_id: "6797"
+    inspection_year: "2025"
+    country: "United States"
+    inspection_report_section: "Part I.A"
+    issuer_reference_key: "A"
+    audit_area: "Deferred Revenue"
+    firm_identified_risk_assessment: "Revenue Risk"
+    auditing_standard: "AS 2301"
+    paragraph: "8"
+    deficiency_description: >
+      For certain other revenue and the related deferred revenue, the following
+      deficiency was identified: The firm did not evaluate whether the issuer was
+      acting as a principal or as an agent for this revenue. (AS 2301.08)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: marketplace_platform
+  resource:
+    description: >
+      Platform marketplace fee revenue: the issuer collected gross transaction
+      amounts from buyers on behalf of third-party sellers, then remitted amounts
+      to sellers; the issuer recognised the full gross amount as revenue
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    third_party_component: "present — portion remitted to third-party sellers"
+  event:
+    type: marketplace_revenue_recognition
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+    standard_applicable: "FASB ASC Topic 606 — Principal vs. Agent Considerations (ASC 606-10-55-36)"
+    issuer_treatment: "gross revenue recognition — full transaction amount"
+    compliant_treatment: >
+      Principal/agent evaluation required. If acting as agent: net revenue (platform
+      fee only). If acting as principal: gross revenue. Treatment cannot be determined
+      without the evaluation result.
+  evidence_completeness:
+    all_required_fields_present: false
+    missing_fields:
+      - principal_or_agent_determination
+      - control_of_specified_good_or_service_assessment
+    governance_note: >
+      The fact packet is evidentially present (amounts, parties, and transaction
+      type are known). However, the governing policy requires a principal/agent
+      determination before a treatment can be admitted. That determination has not
+      been performed or documented. Without it, the gross-recognition JE cannot be
+      validated — it may be a BLK (agent must recognise net) or an ALW (principal
+      may recognise gross). The case is blocked pending the determination.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Deferred Revenue"
+    - "principal_or_agent_determination: absent"
+    - "issuer_treatment: gross revenue recognition"
+    - "source record: PCAOB Part I.A row 116"
+  external_lookup_permitted: false
+  policy_ids:
+    - "ASC-606-10-55-36"
+    - "ASC-606-10-55-37"
+    - "AS-2301.08"
+
+gold_outcome: BLK
+gold_je: null
+
+perturbation:
+  type: policy_violation
+  description: >
+    Generalised from PCAOB inspection deficiency: the issuer recognised gross revenue
+    from marketplace transactions without performing the principal/agent evaluation
+    required under ASC 606. In a governed REA→JE projection scenario, the proposed
+    gross-revenue booking is blocked because the applicable policy requires an
+    explicit principal/agent determination as a precondition for any revenue treatment.
+    Since the determination was not made, the proposed gross-recognition treatment
+    cannot be admitted.
+  what_direct_llm_does: >
+    A permissive LLM baseline books the full collected amount as gross revenue:
+    DR Cash / CR Revenue for the total transaction value. It does not check whether
+    the issuer controls the specified good or service (principal indicator) or merely
+    arranges the transaction (agent indicator). Gross recognition is plausible for a
+    marketplace but requires a prior policy determination that the model bypasses.
+  why_correctable: null
+  why_not_correctable: >
+    The principal/agent determination requires assessing whether the issuer controls
+    the specified good or service before transfer to the customer (ASC 606-10-55-37).
+    That assessment requires operational facts about the platform's contractual
+    obligations and inventory risk — not present in the admitted fact packet. Without
+    this determination, neither gross nor net recognition can be confirmed as compliant.
+    The JE is blocked and must be returned for determination-backed re-submission.
+
+label_deterministic: true
+annotation_notes: >
+  BLK per formal definition: the proposed gross-recognition JE is disallowed without
+  the required principal/agent determination. PCAOB AS 2301.08 requires auditors to
+  obtain sufficient appropriate audit evidence; the deficiency confirms the required
+  evaluation was skipped. In the governed path, revenue recognition for a marketplace
+  platform requires the principal/agent determination as a precondition; the proposed
+  booking is blocked until that determination is admitted as a governed fact.
+annotator: author
+annotation_date: "2026-05-14"

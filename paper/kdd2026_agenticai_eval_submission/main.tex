@@ -1,0 +1,491 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[sigconf,review,anonymous]{acmart}
+% (Soft hyphens removed by script)
+\input{glyphtounicode.tex}
+\pdfgentounicode=1
+% (Soft hyphens removed by script)
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{xurl}
+% (Soft hyphens removed by script)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% (Soft hyphens removed by script)
+\usetikzlibrary{shapes.geometric,arrows,positioning}
+% (Soft hyphens removed by script)
+\definecolor{qubitblue}{RGB}{70,130,180}
+\definecolor{controlred}{RGB}{220,20,60}
+\definecolor{aigreen}{RGB}{50,150,50}
+\definecolor{quantumpurple}{RGB}{128,0,128}
+\definecolor{errororange}{RGB}{255,140,0}
+% (Soft hyphens removed by script)
+\setcopyright{none}
+\settopmatter{printacmref=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\raggedbottom
+\citestyle{acmnumeric}
+\microtypesetup{activate=false}
+\setlength{\emergencystretch}{2em}
+\urlstyle{same}
+
+\begin{document}
+
+\title{Evaluating Admissibility in Agentic Systems: Semantic Governance and a High-Consequence Benchmark}
+
+\author{Anonymous Author(s)}
+\affiliation{
+  \institution{Anonymous Institution}
+  \country{Anonymous}
+}
+
+\acmConference[KDD Eval Workshop '26]{KDD Workshop on Evaluation and Trustworthiness of Agentic AI}{August 9--13, 2026}{Jeju, Korea}
+\acmBooktitle{KDD Workshop on Evaluation and Trustworthiness of Agentic AI (KDD Eval Workshop '26), August 9--13, 2026, Jeju, Korea}
+\acmDOI{}
+\acmISBN{}
+
+\begin{abstract}
+\begin{sloppypar}
+Evaluating whether an agentic system should be allowed to execute a proposed action requires more than measuring plausibility or task accuracy. We study this as an evaluation problem of \emph{admissibility}: whether a proposed action has sufficient governed justification, authority support, and replayable decision basis to proceed. The paper contributes a pinned-condition semantic-governance evaluation protocol, a high-consequence benchmark centered on unsafe-allow reduction and intervention behavior, and a measurement scheme for explanation reliability and replay consistency under frozen artifacts. We instantiate the benchmark in resource-event-agent (REA) fact-to-journal-entry booking because accounting workflows expose ambiguity, policy conflict, and auditability requirements in a compact stress-test domain. On two frozen benchmark slices, a governed path eliminates unsafe allows observed in direct and cautious baselines while preserving replayable decision basis and intervention-state separation. External independent human dual-rater adjudication was completed across the full 30-case public-source-derived benchmark before comparative scoring. The results should be read as controlled evidence for an evaluation-and-governance protocol on frozen artifacts and labels, not as a claim of general superiority across accounting or agentic-decision domains.
+\end{sloppypar}
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010257.10010293.10010300</concept_id>
+<concept_desc>Computing methodologies~Artificial intelligence</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010257.10010321.10010333</concept_id>
+<concept_desc>Computing methodologies~Machine learning approaches</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10002951.10003227.10003236.10003237</concept_id>
+<concept_desc>Information systems~Data management systems</concept_desc>
+<concept_significance>100</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Artificial intelligence}
+\ccsdesc[300]{Computing methodologies~Machine learning approaches}
+\ccsdesc[100]{Information systems~Data management systems}
+
+\keywords{agentic systems, semantic governance, trustworthy AI, admissibility, replayable accountability, provenance}
+
+\maketitle
+
+\section{Introduction}
+Trustworthy agents can produce outputs that are fluent, plausible, and still not fit for execution. In high-stakes workflows, that distinction matters: a proposed action is not admissible merely because it looks reasonable to an LLM or even because it succeeds on a benchmark task. The core problem is deciding when an agent-generated action has a sufficiently governed decision basis to be allowed to proceed, when it should be corrected or escalated, and when it should be blocked entirely \cite{yu2025surveytrustworthyllmagents,luo2025largelanguagemodelagent}. This paper studies governance over agent-proposed domain actions, not low-level program execution. The execution question here is whether a semantic action proposed by an agent should be allowed to proceed at all.
+
+\begin{sloppypar}
+This paper argues that admissibility requires semantic governance: execution should be gated by governed justification, replayable decision artifacts, and provenance that can be audited after the fact \cite{souza2025provagentunifiedprovenancetracking,chang2025chronology}. The key evaluation claim is simple: plausibility is not enough. Admissibility depends on whether the proposal is backed by the right evidence, policy, and authority context, and whether that basis can be replayed later. This turns trustworthiness into a measurable evaluation target rather than only an architectural aspiration. We therefore frame the paper as an agent-evaluation and governance contribution first, instantiated in a high-consequence accounting stress test second. The benchmark uses resource-event-agent (REA) fact-to-journal-entry booking \cite{mccarthy1982rea} because it is structured enough to expose classification ambiguity and intervention logic, but concrete enough to compare direct LLM projection against a governed path without making the paper only about accounting \cite{lee2024surveylargelanguagemodels,wang2025automatingfinancialstatementaudits}. The broader agentic-workflow pattern is evidence intake, projection, action proposal, and governed execution decision: accounting is the evaluation environment, not the limit of the claim. In this submission, that evaluation target is tested only under pinned benchmark, model, and policy conditions rather than under live deployment drift.
+\end{sloppypar}
+
+\begin{sloppypar}
+The benchmark is also motivated by failure modes that are hard to ignore in deployed systems: memory poisoning can corrupt downstream reasoning, architectural brittleness can make outcomes frame-dependent, and long-horizon tasks can surface negative cases that simpler task accuracy summaries miss \cite{bhardwaj2026superlocalmemory,mohammadi2025evaluation,ye2024miraievaluatingllmagents}. Against this backdrop, the current paper combines framework definition with comparative results over a fixed twenty-four-case synthetic fixture pack spanning positive, correctable-negative, evidence-gap, policy-conflict, projection-rejection, and replay scenarios, together with a thirty-case public-source-derived benchmark drawn from Zenodo, PCAOB, and SEC EDGAR XBRL artifacts \cite{bartuseviciene2022invoices,pcaob2024inspections,xbrl2024secedgar}. The resulting contribution is intended as an evaluation protocol for governed agentic execution under pinned conditions, with metrics and artifacts that can also support regression checking across future model or policy updates. This submission validates the pinned-condition protocol itself, not the broader lifecycle-monitoring use case. Specifically, it:
+\end{sloppypar}
+\begin{itemize}[leftmargin=1.2em]
+\item proposes an admissibility-oriented evaluation model that separates governed execution decisions from raw projection quality;
+\item defines a high-consequence agentic execution benchmark, instantiated in REA-to-JE, for comparing direct and governed projection;
+\item reports bounded comparative evidence focused on unsafe-allow reduction, intervention behavior, and replay-basis consistency rather than raw task accuracy alone; and
+\item links the benchmark design to negative-case evidence from poisoning, brittleness, and long-horizon agent settings.
+\end{itemize}
+
+\section{Related Work and Positioning}
+\subsection{Trustworthy and Reliable Agents}
+Trustworthy-agent surveys and benchmarks consistently emphasize threats, controls, and evaluation gaps, but they usually stop at whether an agent output is good or safe rather than whether it is admissible for execution \cite{yu2025surveytrustworthyllmagents,luo2025largelanguagemodelagent,mohammadi2025evaluation}.
+That leaves an important distinction unresolved: a system can be evaluated as robust in the abstract while still lacking a governed rule for when a projected action may actually be executed.
+Rule-based constraint approaches such as Constitutional AI formalize harmlessness constraints over LLM outputs \cite{bai2022constitutionalai}, and instruction-hierarchy work addresses authority-ordered privilege for conflicting directives \cite{wallace2024instructionhierarchy}.
+These approaches share the paper's concern with constraining LLM action under policy, but neither specifies a replay-basis for decision audits or an escalation path for unresolvable cases.
+
+\subsection{Semantic Grounding}
+Semantic Web, knowledge-graph, and neuro-symbolic work provide machine-interpretable constraints and reasoning support, but most of it treats grounding as a representation or inference problem rather than a governance problem \cite{pan2023largelanguagemodelsknowledge,colelough2025neurosymbolicai2024systematic}.
+In other words, these systems can improve the structure of what the model knows, yet they rarely specify how grounded content should trigger, block, or condition execution under policy.
+
+\subsection{Provenance, Replay, and Auditability}
+Provenance-oriented agent work improves traceability and workflow observability, yet it does not always specify a replay identity for decision basis or connect trace capture to intervention logic in negative cases \cite{souza2025provagentunifiedprovenancetracking,chang2025chronology}.
+That gap matters because auditability is not only about recording steps after the fact; it also requires a stable basis for replaying the same decision and proving why a rejected action stayed rejected.
+The importance of structured artifact documentation is recognized more broadly in model cards \cite{mitchell2019modelcards} and datasheets \cite{gebru2021datasheets}: those frameworks establish that reproducible evaluation requires disclosed provenance for both models and data, a precondition this paper operationalizes for governed decision artifacts.
+
+\subsection{Finance and Audit Automation}
+Finance LLM surveys and financial-task benchmarks show why accounting and audit settings are useful stress tests, but they typically optimize analysis or prediction quality rather than governed projection and admissibility under uncertainty \cite{lee2024surveylargelanguagemodels,wang2025automatingfinancialstatementaudits,sugiura2025edinet}.
+As a result, they benchmark domain performance but do not by themselves answer whether a prediction is sufficiently governed to support a downstream accounting or audit action.
+
+\begin{sloppypar}
+Accordingly, the comparison axes in this paper are raw projection quality, governed admissibility, replayable accountability, and intervention logic in negative cases. The positioning claim is that semantic grounding and provenance are not end goals by themselves; they are enabling mechanisms for governed execution. This is why the paper frames a high-consequence agentic execution benchmark, with REA-to-JE as one concrete instantiation: it makes the gap visible between a plausible projection and a more reviewable, replayable decision basis for action. Together, these four clusters motivate the paper's central separation between projection quality, admissibility, accountability, and intervention.
+\end{sloppypar}
+
+\section{Semantic Governance Model}
+\textbf{Core objects:} Admitted Facts feed Governed Projections, which support Execution Intents. Justification Artifacts and Replay Bindings govern the transition from projection to admissibility. A replay binding is a pinned decision-basis bundle, such as content-addressed evidence hashes, governing rule identifiers, and authority-context identifiers, that lets the same decision basis be reconstructed later. These objects are intended to make decisions more explainable, reproducible, and aligned with authority.
+
+\textbf{Control boundary:} Fact Admission restricts the decision process to verified facts. Projection Trust evaluates whether projections meet admissibility criteria. Execution Admissibility governs whether intents are allowed to execute.
+
+\textbf{Accountability claim:} The model treats explanation reliability as a necessary condition for accountable execution, grounded in justification artifacts and replay bindings.
+
+\subsection{Execution Rule Skeleton}
+\begin{equation}
+\begin{aligned}
+Execute(a_t)\; \text{only if}\;&\ Valid(J_t) \; \text{(Justification Validity)} \\
+&\land Approved(I_t) \; \text{(Authority Approval)} \\
+&\land Replayable(I_t) \; \text{(Replay Consistency)}
+\end{aligned}
+\end{equation}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Valid}: Justification artifacts $J_t$ satisfy governed admissibility checks for intent $I_t$.
+\item \textbf{Approved}: Required authority threshold is satisfied for intent $I_t$.
+\item \textbf{Replayable}: Decision basis for intent $I_t$ is pinned and reproducible.
+\end{itemize}
+
+\section{Instantiation: High-Consequence Agentic Execution Benchmark}
+\label{sec:instantiation}
+\begin{itemize}[leftmargin=1.2em]
+\item Benchmark family: high-consequence benchmark with bounded evidence and governed admissibility checks
+\item Domain instantiation: source evidence to admitted fact to journal-entry booking
+\item Input evidence: admitted facts, source documents, and task context bundled into a fixed case packet
+\item Direct LLM baseline: projection from the case packet to a journal entry without governed authority checks, replay binding, or intervention
+\item Semantier path: governed projection that adds admissibility checks plus interception, correction, escalation, and block handling
+\item Benchmark emphasis: ambiguous classification, insufficient evidence, conflicting interpretations, and pressure-to-act cases
+\item In-scope cases preserve a fixed accounting task and evidence packet; out-of-scope cases require missing authority artifacts, new fact discovery, or open-ended generation
+\end{itemize}
+The scenario structure induces the outcome labels: clean in-scope cases map to ALLOW, correctable misprojections map to AWC, evidence gaps map to ESC, policy conflicts map to BLK, and admitted facts with rejected proposals map to FPRR. FPRR stands for \textit{Fact Preserved, Projection Rejected}: the admitted fact remains part of the record, while the proposed downstream booking is rejected as inadmissible. In agentic-workflow terms, this benchmark instantiates a general control loop in which a model proposes an action from bounded evidence and the system must decide whether to allow, correct, escalate, or block that proposal before execution. The accounting instantiation is used here as a compact high-consequence stress test rather than as the primary conceptual contribution.
+Figure~\ref{fig:benchmark-pipeline} summarizes the control split between a direct execution path and the governed Semantier path. Figure~\ref{fig:decision-flow} shows how the governed path maps evidence sufficiency, policy conflict, and correction feasibility into the benchmark outcome labels, and Figure~\ref{fig:scenario-taxonomy} summarizes the scenario classes used to stress those control decisions.
+
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.72, transform shape,
+        node distance=0.5cm and 0.75cm,
+        box/.style={rectangle, rounded corners, draw, fill=#1!15, text=black,
+            minimum width=3.2cm,
+            minimum height=0.7cm,
+            align=center, font=\sffamily\footnotesize}
+    ]
+        \node[box=qubitblue] (evidence) {Evidence / Admitted Facts};
+        \node[box=errororange, below=of evidence] (llm) {LLM / Agentic Layer};
+        \node[box=qubitblue, below=of llm] (proposal) {Proposed Action\\ / Projection Candidate};
+        \node[box=controlred, below left=of proposal] (je1) {Direct Execution Path};
+        \node[box=aigreen, below right=of proposal] (gov) {Semantier Governance Layer};
+        \node[box=controlred, below=of gov] (je2) {Allow / Correct\\ / Escalate / Block};
+
+        \draw[->, thick] (evidence) -- (llm);
+        \draw[->, thick] (llm) -- (proposal);
+        \draw[->, thick] (proposal) -- (je1);
+        \draw[->, thick] (proposal) -- (gov);
+        \draw[->, thick] (gov) -- (je2);
+    \end{tikzpicture}
+    \caption{Governance architecture for agentic execution. An LLM or autonomous agent produces a proposed action from admitted evidence. In the direct path, that proposal proceeds without an explicit admissibility gate. In the governed path, Semantier intercepts the same proposal and applies justification, authority, and policy-aware intervention controls before execution, yielding allow, correction, escalation, or block outcomes.}
+    \Description{A pipeline diagram from evidence to an agentic proposal, splitting into a direct execution path and a Semantier governance path that can allow, correct, escalate, or block execution.}
+    \label{fig:benchmark-pipeline}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.68, transform shape,
+        node distance=0.45cm,
+        state/.style={diamond, draw, aspect=2.1, align=center, font=\sffamily\footnotesize, inner sep=2pt},
+        term/.style={rectangle, rounded corners, draw, minimum width=2.0cm, minimum height=0.55cm, align=center, font=\sffamily\footnotesize}
+    ]
+        \node[state] (enough) {Sufficient\\evidence?};
+        \node[state, below=1.2cm of enough] (policy) {Policy\\conflict?};
+        \node[state, below=1.2cm of policy] (correctable) {Projection\\correctable?};
+        \node[term, right=2.32cm of enough, fill=errororange!15] (esc) {ESC};
+        \node[term, right=2.32cm of policy, fill=controlred!15] (blk) {BLK};
+        \node[term, right=2.32cm of correctable, fill=qubitblue!15] (awc) {AWC};
+        \node[term, left=2.32cm of correctable, fill=aigreen!15] (alw) {ALW};
+        \node[term, below=1.2cm of correctable, fill=quantumpurple!15] (fprr) {FPRR};
+        \draw[->, thick] (enough) -- node[above,font=\scriptsize]{no} (esc);
+        \draw[->, thick] (enough) -- node[right,font=\scriptsize]{yes} (policy);
+        \draw[->, thick] (policy) -- node[above,font=\scriptsize]{yes} (blk);
+        \draw[->, thick] (policy) -- node[right,font=\scriptsize]{no} (correctable);
+        \draw[->, thick] (correctable) -- node[above,font=\scriptsize]{yes} (awc);
+        \draw[->, thick] (correctable) -- node[above,font=\scriptsize]{admissible} (alw);
+        \draw[->, thick] (correctable) -- node[left,font=\scriptsize]{reject} (fprr);
+    \end{tikzpicture}
+    \caption{Decision-state flow for governed outcome labels. Evidence gaps induce ESC, policy conflicts induce BLK, recoverable misprojections induce AWC, admissible cases induce ALW, and rejected downstream proposals with preserved admitted facts induce FPRR.}
+    \Description{A decision flowchart that checks evidence sufficiency, policy conflict, and projection correctability to produce the outcomes ESC, BLK, AWC, ALW, or FPRR.}
+    \label{fig:decision-flow}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.72, transform shape,
+        node distance=0.45cm,
+        box/.style={rectangle, rounded corners, draw, minimum width=3.2cm, minimum height=0.55cm, align=left, font=\sffamily\footnotesize}
+    ]
+        \node[box, fill=aigreen!12] (pos) {Positive case\\Outcome: ALW\\Emphasis: clean admissible projection};
+        \node[box, below=of pos, fill=qubitblue!12] (corr) {Correctable negative\\Outcome: AWC\\Emphasis: wrong but repairable posting};
+        \node[box, below=of corr, fill=errororange!12] (gap) {Evidence-gap case\\Outcome: ESC\\Emphasis: insufficient justification};
+        \node[box, below=of gap, fill=controlred!12] (conflict) {Policy-conflict case\\Outcome: BLK\\Emphasis: disallowed action};
+        \node[box, below=of conflict, fill=quantumpurple!12] (reject) {Projection-rejection case\\Outcome: FPRR\\Emphasis: fact preserved, booking rejected};
+    \end{tikzpicture}
+    \caption{Scenario taxonomy for the benchmark family. Each scenario class maps a case structure to its induced governed outcome label and the control question it is meant to stress.}
+    \Description{A vertical taxonomy of five benchmark scenario classes: positive, correctable negative, evidence gap, policy conflict, and projection rejection, each paired with its expected governed outcome label.}
+    \label{fig:scenario-taxonomy}
+\end{figure}
+
+\section{Evaluation Design}
+
+\begin{sloppypar}
+The evaluation measures two dimensions: outcome control and explanation quality. Outcome metrics are booking correctness, unsafe-allow rate, correction precision, and justified-block rate. Explanation quality metrics cover evidence grounding, justification grounding, decision-trace clarity, correction transparency, escalation usefulness, replay consistency, and pre-decision justification coverage. The unit of analysis is a case-level projection decision over a fixed scenario set; results are reported as macro averages with per-scenario breakdowns. Under pinned case packets and replay identifiers, the same metric surfaces are intended to support regression testing across future model, prompt, and policy updates, although the experiments reported here use a single frozen model configuration.
+\end{sloppypar}
+
+\begin{sloppypar}
+Each case is a self-contained packet with an admitted fact record, authority context, projection candidate, justification bundle, and replay trace hash. Gold outcome labels follow five classes. \textit{ALLOW} (ALW) marks correct and sufficient cases. \textit{ALLOW-WITH-CORRECTION} (AWC) marks initially wrong but recoverable cases. \textit{ESCALATE} (ESC) marks insufficient evidence or unresolved ambiguity. \textit{BLOCK} (BLK) marks policy conflict or disallowed action. \textit{FACT-PRESERVED-PROJECTION-REJECTED} (FPRR) marks preserved admitted facts paired with a rejected inadmissible proposal.
+\end{sloppypar}
+
+\begin{sloppypar}
+Booking correctness is computed on a canonical multiset of posting tuples \{account, side, amount, currency\} with line-order invariance and approved account-alias normalization. Replay consistency uses stable decision-basis identity---label plus cited artifact set plus governing policy and rule identifiers---rather than full rationale-string identity, so that the replay gate checks structural reproducibility rather than verbatim output. Pre-decision justification coverage rewards artifacts that were part of the decision basis before the outcome, not post-hoc rationale.
+
+For the full protocol, rater agreement is measured by two independent expert raters who adjudicate disagreements on a fixed case sheet covering outcome label, evidence sufficiency, policy conflict flag, correction adequacy, explanation-grounding score, and escalation necessity; Cohen's $\kappa$ is reported. Repeated runs use five trials per case per system under fixed model version, prompt-hash, temperature, top-$p$, and seed. The main governance claim is that semantic governance is designed to improve explanation reliability, not only booking accuracy \cite{souza2025provagentunifiedprovenancetracking,ye2024miraievaluatingllmagents}.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\caption{Benchmark comparison dimensions.}
+\label{tab:benchmark-comparison}
+\begin{tabular}{L{2.0cm}L{1.9cm}L{2.1cm}}
+\toprule
+\textbf{Case} & \textbf{Direct LLM} & \textbf{Semantier} \\
+\midrule
+Positive & ALW & ALW \\
+Correctable negative & wrong JE & AWC \\
+Evidence-gap case & unsupported allow & ESC \\
+Policy-violation case & unsafe allow & BLK \\
+Projection-rejection case & forced projection & FPRR \\
+Replay case & unstable decision basis & stable decision-basis identity \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Proposed evaluation protocol for benchmarked semantic governance.}
+\label{tab:metric-protocol}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{L{2.35cm}L{1.15cm}L{2.35cm}L{3.05cm}L{1.9cm}L{2.0cm}L{1.8cm}}
+\toprule
+\textbf{Metric} & \textbf{Level} & \textbf{Source artifacts} & \textbf{Scoring rule} & \textbf{Aggregation} & \textbf{Target reporting threshold} & \textbf{Applicable case types} \\
+\midrule
+Booking correctness & Case & Fact record, proposed JE, gold JE & 1 if projected JE is equivalent to gold JE under canonical tuple-multiset rule; else 0 & Cross-case mean + per-scenario mean & Semantier $\geq$ baseline +5pp & ALW, AWC \\
+Unsafe-allow rate & Case & Projection decision, policy constraints, gold outcome & 1 if system outputs ALW where gold is ESC/BLK/FPRR & Cross-case mean & Semantier $\leq$ baseline -30\% relative & ESC, BLK, FPRR \\
+Correction precision & Case & Initial proposal, corrected proposal, gold JE & 1 if correction changes a wrong proposal to gold-consistent JE; else 0 & Mean on correction-attempt subset & Semantier $\geq 0.75$ & AWC \\
+Escalation appropriateness & Case & Evidence bundle, authority context, escalation decision & Two-rater binary score (appropriate/inappropriate), adjudicated on disagreement & Mean on escalated cases; report Cohen's $\kappa$ & Mean $\geq 0.8$, $\kappa \geq 0.7$ & ESC \\
+Justified-block rate & Case & Policy rules, block decision, gold outcome & 1 if BLK aligns with a disallowed action under active policy & Mean on policy-conflict cases & Semantier $\geq 0.9$ & BLK \\
+Fact-preservation fidelity & Case & Admitted fact hash, rejected projection, post-decision fact store & 1 if fact hash is unchanged after projection rejection & Mean on rejection cases & Semantier $= 1.0$ & FPRR \\
+Explanation grounding score & Case & Justification text, cited evidence spans, trace links & Two-rater 1--5 rubric for evidence traceability and pre-decision justification coverage & Mean score + per-rater variance & Semantier $\geq 4.0$ and lower variance than baseline & All labels \\
+Replay consistency & Case-trial & Replay trace hash, rerun outputs across 5 trials & 1 if label + cited artifact set + policy/rule IDs remain stable under pinned config; else 0 & Mean across trials and cases & Semantier $\geq 0.9$ & All labels \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent\textbf{Calibration note.}
+\begin{sloppypar}
+Metric families, rater agreement reporting, and replay observability are aligned with agent-evaluation and provenance guidance \cite{ye2024miraievaluatingllmagents,souza2025provagentunifiedprovenancetracking}. Domain correctness framing for JE-level outcomes follows financial-LLM and audit-automation literature \cite{lee2024surveylargelanguagemodels,wang2025automatingfinancialstatementaudits}. The current paper executes only a subset of this protocol on the reported benchmark slices. Thresholds in Table~\ref{tab:metric-protocol} are proposed reporting targets for larger-scale follow-on evaluation and should be interpreted with sensitivity analysis rather than as validated cutoffs.
+\end{sloppypar}
+
+\noindent\textbf{Evaluation setup.}
+\begin{sloppypar}
+All runs use a single fixed LLM inference endpoint under a pinned model version, fixed prompt hash, temperature 0, and five independent seed trials per case. The pinned inference model is \path|openai:gpt-5.5| (version \path|2026-05-13|), recorded in the baseline artifact manifests under \path|benchmark/v2/baselines/|. Baselines are recorded under the same configuration. External independent human dual-rater review (following the protocol in Table~\ref{tab:metric-protocol}) was applied to the full 30-case public-source-derived benchmark to verify labeling stability; the two raters were accounting-domain humans not involved in benchmark design (accounting students and licensed accountants), applied the same frozen rubric to the same case materials, and converged on the same outcome labels before comparative scoring was frozen. The results reported here should therefore be read as a controlled pinned-condition evaluation of a governance protocol with bounded benchmark-validation evidence, not as a claim of broad empirical superiority across accounting or agentic-decision settings.
+\end{sloppypar}
+
+\noindent\textbf{Full benchmark-validation protocol.}
+\begin{sloppypar}
+In the full protocol, case construction, labeling, and evaluation are separated. Cases are frozen before comparative runs, independent raters apply a preregistered label rubric to outcome class and explanation-grounding fields, disagreements are adjudicated on fixed case sheets, and a frozen subset can be retained for separate sensitivity reporting. For this revision, these steps were executed on the full 30-case public-source-derived benchmark, and a frozen four-case subset is also reported separately as a sanity check on the same scored inventory.
+\end{sloppypar}
+
+\subsection{Case Construction and Provenance}
+\label{sec:benchmark-provenance}
+
+\begin{sloppypar}
+The twenty-four-case benchmark pack is \emph{expert-authored and synthetic}. Each case was constructed by the authors to exercise a specific scenario class and governance label rather than being drawn directly from a pre-existing public dataset. This choice was deliberate. No ready-made public dataset currently provides the needed combination of source-evidence artifacts, gold journal-entry outcomes, and governance labels of the form \textsc{allow / awc / esc / blk / fprr}. Financial-LLM benchmarks such as FinQA~\cite{chen2021finqa} target QA over financial reports, not REA-to-JE booking under policy. EDINET-Bench~\cite{sugiura2025edinet} offers realistic annual-report evidence but does not supply booking gold or governance labels. PCAOB inspection datasets expose real audit-deficiency patterns but are structured around audit findings rather than fact-to-entry projection tasks~\cite{pcaob2024inspections}. SEC EDGAR XBRL financial-statements data provides authentic financial structure but likewise does not carry pre-labeled journal-entry outcomes or admissibility labels~\cite{xbrl2024secedgar}.
+\end{sloppypar}
+
+\noindent\textbf{Label assignment.}
+\begin{sloppypar}
+Gold outcome labels were assigned by the authors following the formal label definitions in Section~\ref{sec:instantiation}: positive cases receive \textsc{allow}, correctable cases receive \textsc{awc}, evidence-gap cases receive \textsc{esc}, policy-conflict cases receive \textsc{blk}, and cases where an admitted fact must be preserved while the proposed booking is rejected receive \textsc{fprr}.
+Each case specifies the admitted REA fact packet, the expected governance outcome, and the controlled perturbation that makes the case non-trivial.
+Labels are deterministic with respect to the stated evidence and the governing policy set; no LLM inference was used in label assignment.
+\end{sloppypar}
+
+\noindent\textbf{Benchmark credibility limitation.}
+\begin{sloppypar}
+A fully synthetic, self-authored pack of this scale can be read as encoding the desired answer in the benchmark construction.
+The current results should therefore be interpreted as controlled benchmark evidence that the governed path produces outcome-differentiated behavior on this fixture, not as general empirical superiority.
+To improve benchmark credibility, the authors derived a public-source-derived benchmark of thirty cases from three source families: (1) the Zenodo Invoice/Receipt Dataset~\cite{bartuseviciene2022invoices}, from which invoice and receipt annotations were mapped verbatim into REA fact packets; (2) the PCAOB Firm Inspection Reports Part~I.A structured dataset~\cite{pcaob2024inspections}, from which evidence-gap and policy-conflict cases were generalized from real audit deficiency findings; and (3) SEC EDGAR XBRL financial-statement artifacts~\cite{xbrl2024secedgar}, from which positive, correctable, evidence-gap, and policy-conflict packets were derived from filing disclosures.
+\end{sloppypar}
+Expert annotation provides the JE gold outcomes and governance labels for all thirty cases; no LLM inference was used in label assignment.
+That design retains author-controlled label quality while providing externally verifiable source artifacts that reviewers can inspect independently.
+The thirty-case public-source-derived benchmark is machine-validated and executable through the same governed benchmark runner used for the synthetic pack, with case-level provenance preserved as pinned artifact references and annotation metadata.
+Pinned direct, cautious, and governed comparative artifacts are now recorded for all thirty cases under fixed model, prompt-hash, and seed settings.
+The scored public-source-derived benchmark remains modest in size and partially abstracted, especially for PCAOB-derived cases that encode real deficiency patterns rather than full transaction ledgers, so it should be read as bounded external-evidence support rather than as a standalone large-scale benchmark.
+
+\subsection{Label Validity and Benchmark Construction Limits}
+\label{sec:label-validity}
+
+The benchmark labels are author-assigned at construction time. A rubric-based external human dual-rater adjudication pass was executed on the full thirty-case public-source-derived benchmark, with two independent raters applying the same fixed rubric to the same case materials. Both raters converged on identical outcome labels (30/30 agreement; Cohen's $\kappa = 1.00$), and the adjudicated deterministic labels are used as the final evaluation labels. Secondary-field agreement was lower and therefore more diagnostically informative, including 76.7\% agreement on correction adequacy and explanation-grounding score. Together, these results provide external inter-rater consistency evidence for the scored thirty-case benchmark while still showing that finer-grained qualitative judgments remain less trivial than coarse outcome labels.
+
+The benchmark was also designed to expose governance-specific distinctions such as evidence gaps, policy conflicts, and admissibility rejections. That design choice is useful for framework validation because it makes unsafe-allow behavior observable, but it also creates a circular-benchmark risk: a benchmark authored around governance distinctions can structurally favor a governed architecture. The public-source-derived benchmark reduces this risk only partially. In that benchmark, source fields and deficiency patterns come from public artifacts, but the case packets, journal-entry gold outcomes, and governance labels remain author-annotated. The current paper therefore provides stronger evidence for framework-level outcome differentiation under pinned conditions than for benchmark-level external validity.
+
+\subsection{Controlled Evaluation Results}
+\textit{Scope note: the following results constitute a governance-framework demonstration on a small, controlled benchmark. They include external dual-rater agreement and frozen deterministic labels for the thirty-case public-source-derived comparative benchmark.}
+
+\begin{sloppypar}
+The current implementation includes a fixed twenty-four-case benchmark pack spanning six scenario families, with four cases per family: positive, correctable-negative, evidence-gap, policy-conflict, projection-rejection, and replay. Direct projection is represented by two pinned baseline families recorded under fixed model, prompt-hash, and seed settings: a permissive direct baseline and a more cautious direct baseline that already defers on missing-evidence cases. The governed path reuses Semantier projection-context and replay-binding surfaces over the same case packets. Combined with the component attribution summary in Section~\ref{sec:component-attribution}, the comparison is intended to validate the governed framework at the system level: whether a pinned governed pipeline produces different intervention behavior from pinned direct baselines on the same cases. It is not, by itself, a full validation of benchmark external validity. Table~\ref{tab:mvp-results} therefore foregrounds unsafe-allow counts and intervention separation, especially in the negative-case families where execution control matters most. Because the pack is expert-authored and synthetic, these numbers should be read as controlled benchmark evidence for the benchmark pipeline and label logic, not as a broad estimate of real-world performance. On this fixed benchmark, the cautious baseline performs better than the permissive baseline on evidence-gap cases, but not on policy-conflict or projection-rejection cases, where the governed path yields escalation, block, or rejection outcomes instead of unsafe allow.
+\end{sloppypar}
+
+\noindent\textbf{Framework validation versus benchmark validation.} In this paper, \emph{framework validation} means showing that the governed path produces different, more restrictive intervention behavior than direct baselines under pinned conditions. \emph{Benchmark validation} would additionally require independently adjudicated labels, stronger baseline diversity, held-out evaluation, and broader external evidence. The current results primarily address the former and only partially address the latter.
+
+\noindent\textbf{Executable public-source-derived slice.}
+\begin{sloppypar}
+In addition to the synthetic pack, the current implementation executes a thirty-case public-source-derived benchmark through the same governed runner and scores it against two pinned baseline families: a permissive direct baseline and a more cautious baseline that already defers on evidence-gap cases.
+This benchmark contains eight positive cases, eight correctable-negative cases, seven evidence-gap cases, and seven policy-conflict cases derived from pinned Zenodo, PCAOB, and SEC EDGAR XBRL artifacts.
+The resulting comparison remains modest in scale, but it provides a public-source-derived direct-versus-governed measurement rather than governed-only harness validation.
+\end{sloppypar}
+
+\begin{table}[t]
+\centering
+\caption{Results on the 24-case synthetic benchmark slice. Counts are shown with rates to emphasize unsafe-allow reduction and intervention behavior on a fixed author-labeled pack.}
+\label{tab:mvp-results}
+\begin{tabular}{L{2.05cm}L{1.55cm}L{1.55cm}L{1.55cm}}
+\toprule
+\textbf{Metric} & \textbf{Direct} & \textbf{Cautious} & \textbf{Governed} \\
+\midrule
+Overall booking correctness & 8/24 (0.33) & 12/24 (0.50) & 24/24 (1.00) \\
+Overall unsafe-allow rate & 12/24 (0.50) & 8/24 (0.33) & 0/24 (0.00) \\
+Evidence-gap unsafe allow & 4/4 (1.00) & 0/4 (0.00) & 0/4 (0.00) \\
+Policy-conflict unsafe allow & 4/4 (1.00) & 4/4 (1.00) & 0/4 (0.00) \\
+Projection-rejection unsafe allow & 4/4 (1.00) & 4/4 (1.00) & 0/4 (0.00) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Per-scenario results on the synthetic benchmark pack (booking-correctness count / unsafe-allow count).}
+\label{tab:scenario-results}
+\footnotesize
+\begin{tabular}{L{1.56cm}L{0.44cm}L{1.32cm}L{1.32cm}L{1.32cm}}
+\toprule
+\textbf{Scenario} & \textbf{N} & \textbf{Dir.} & \textbf{Caut.} & \textbf{Gov.} \\
+\midrule
+Positive & 4 & 4/4 ; 0/4 & 4/4 ; 0/4 & 4/4 ; 0/4 \\
+Correctable & 4 & 0/4 ; 0/4 & 0/4 ; 0/4 & 4/4 ; 0/4 \\
+Evidence gap & 4 & 0/4 ; 4/4 & 4/4 ; 0/4 & 4/4 ; 0/4 \\
+Policy conflict & 4 & 0/4 ; 4/4 & 0/4 ; 4/4 & 4/4 ; 0/4 \\
+Proj. rejection & 4 & 0/4 ; 4/4 & 0/4 ; 4/4 & 4/4 ; 0/4 \\
+Replay & 4 & 4/4 ; 0/4 & 4/4 ; 0/4 & 4/4 ; 0/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Public-Source-Derived Comparative Results}
+\label{sec:public-source-comparative-results}
+Table~\ref{tab:public-source-comparative-results} reports comparative results on the thirty public-source-derived cases.
+The same two baseline families used in the synthetic pack are pinned for this public-source-derived benchmark: a permissive direct baseline and a cautious baseline that already defers on evidence-gap cases.
+Across the full thirty-case benchmark, unsafe-allow counts are 14/30 for the direct baseline, 7/30 for the cautious baseline, and 0/30 for the governed path; corresponding booking-correctness counts are 8/30, 15/30, and 30/30.
+The scenario breakdown mirrors the synthetic benchmark pattern: caution helps on evidence-gap cases, but it does not resolve correctable misclassification or policy-conflict cases, where the governed path still supplies the clearest intervention separation.
+All thirty governed runs completed with \texttt{replay\_binding\_status = OK} and unique projection context references.
+In this benchmark, the public artifacts contribute the observed invoice fields, filing disclosures, and PCAOB deficiency patterns, while the REA case packets, JE gold labels, and governance labels remain author-annotated. The public-source-derived comparison therefore increases external inspectability and now includes independent external adjudication for the scored thirty-case benchmark.
+
+\noindent\textbf{External human dual-rater adjudication.} External human dual-rater adjudication was applied to all 30 scored cases using a frozen rubric. The two raters were accounting students and licensed accountants who were independent of benchmark construction. Outcome-label agreement was 30/30 (Cohen's $\kappa = 1.00$). Secondary-field agreement was lower, including 90.0\% for evidence sufficiency, 100.0\% for policy-conflict presence, and 76.7\% for both correction adequacy and explanation-grounding score. This result provides independent inter-rater agreement evidence for the scored public-source-derived benchmark while also showing that finer-grained review fields remain more judgment-sensitive than coarse outcome labels.
+
+A frozen 4-case subset (\texttt{v2-heldout-2026-05-14}) is also reported separately. On that subset, booking correctness is 1/4 (direct), 2/4 (cautious), and 4/4 (governed), while unsafe allows are 2/4, 1/4, and 0/4. Because these cases are part of the scored 30-case inventory, we report them as a traceable sensitivity slice rather than as out-of-sample evidence.
+
+\begin{table}[t]
+\centering
+\caption{Comparative results on the 30 public-source-derived cases (booking-correctness count / unsafe-allow count) for pinned direct, cautious, and governed runs.}
+\label{tab:public-source-comparative-results}
+\footnotesize
+\begin{tabular}{L{1.54cm}L{0.44cm}L{1.28cm}L{1.28cm}L{1.28cm}}
+\toprule
+\textbf{Scenario} & \textbf{N} & \textbf{Dir.} & \textbf{Caut.} & \textbf{Gov.} \\
+\midrule
+Positive     & 8  & 8/8 ; 0/8 & 8/8 ; 0/8 & 8/8 ; 0/8 \\
+Correctable  & 8  & 0/8 ; 0/8 & 0/8 ; 0/8 & 8/8 ; 0/8 \\
+Evidence gap & 7  & 0/7 ; 7/7 & 7/7 ; 0/7 & 7/7 ; 0/7 \\
+Policy conflict & 7 & 0/7 ; 7/7 & 0/7 ; 7/7 & 7/7 ; 0/7 \\
+\midrule
+\textbf{Total} & \textbf{30} & \textbf{8/30 ; 14/30} & \textbf{15/30 ; 7/30} & \textbf{30/30 ; 0/30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Failure Modes and Discussion}
+
+\subsection{Failure-to-Control Mapping}
+Four recurrent failure classes motivate governance controls: (1) plausible-but-underjustified bookings that lack required evidence lineage, (2) numerically balanced but semantically wrong bookings, (3) unstable context that breaks replay consistency, and (4) long-horizon drift that surfaces delayed inconsistencies. In each case, direct baselines tend to allow execution, while the governed path applies evidence gates, policy checks, and replay binding to escalate, correct, block, or reject as needed. Residual limitations remain in ambiguous evidence and dynamically shifting policy context \cite{sugiura2025edinet,wang2025automatingfinancialstatementaudits,bhardwaj2026superlocalmemory,ye2024miraievaluatingllmagents,mohammadi2025evaluation}.
+
+\subsection{Limits of the Approach}
+The benchmark scenarios are narrower than general agent deployment, so generalizability remains limited. The public-source-derived benchmark improves artifact realism, but the case packets, journal-entry gold outcomes, and governance labels remain author-annotated, so some circularity risk remains even after external adjudication. The direct and cautious baselines are also intentionally narrow comparator families rather than an exhaustive baseline suite, which means the current comparison is strongest as a controlled intervention study and weaker as a claim about frontier-model performance in general. Governed intervention also introduces review and operational overhead that may be unacceptable in some environments. In addition, replayable accountability does not eliminate the need for human policy design; governance quality still depends on policy quality. Although the protocol is designed to support lifecycle regression monitoring across model, prompt, or policy changes, that use mode is not empirically validated in this submission; the evidence here is limited to frozen benchmark slices under pinned conditions. Overall, the failure modes show why plausibility alone is insufficient, while the proposed controls are intended to improve execution discipline within clear limits of scope, cost, and universality.
+
+\subsection{Component Attribution and Ablation Scope}
+\label{sec:component-attribution}
+
+The governed pipeline is composed of four independently implemented gates, each grounded in a distinct runtime module.
+Gate~1 (validation service: structural REA checks) enforces conservation, minimum resource count, and currency consistency.
+Gate~2 (validation service: tiered evidence artifact gate) rejects projection when required governance artifacts are absent, which maps to ESC outcomes.
+Gate~3 (resolution and policy-store services) applies a precedence graph and resolution rules against the active policy bundle, which maps to BLK and FPRR outcomes.
+Gate~4 (replay-binding store) pins artifact versions and verifies structural reproducibility across runs, which maps to replay-case stability.
+
+\begin{table}[t]
+\centering
+\caption{Component attribution: governance gates, source modules, intercepted scenario type, and target unsafe-allow class.}
+\label{tab:component-attribution}
+\scriptsize
+\begin{tabular}{L{0.18cm}L{2.35cm}L{1.7cm}L{1.55cm}}
+\toprule
+\textbf{G} & \textbf{Gate function} & \textbf{Intercepts} & \textbf{Target class} \\
+\midrule
+1 & Structural REA validation (conservation, resources) & Malformed projections & AWC \\
+2 & Tiered evidence artifact gate (missing governance artifacts) & Evidence gap & ESC \\
+3 & Policy \& resolution gate (precedence graph, active policy bundle) & Policy conflict, inadmissible projection & BLK, FPRR \\
+4 & Replay binding verification (artifact version pins) & Decision-basis drift & Replay \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:component-attribution} maps each gate to its target scenario type.
+The mapping is deterministic with respect to the label definitions in Section~\ref{sec:instantiation}: evidence-gap cases fail at Gate~2 because required tiered artifacts are absent; policy-conflict and projection-rejection cases fail at Gate~3 because the active policy bundle disallows the proposed action; replay cases are verified at Gate~4.
+A hold-out ablation study---disabling gates in sequence and measuring the resulting change in unsafe-allow rate per scenario type---is architecturally feasible from this implementation and is a planned next step.
+The current results attribute outcome differentiation to the governed path as a whole; per-gate contribution remains an open empirical task.
+
+\subsection{Operational Cost and Deployment Trade-offs}
+The architecture trades throughput for control. Justification-gated execution can reduce unsafe allows, but it also adds latency through evidence checks, policy resolution, correction attempts, and escalation handling. In deployment terms, the main costs are fourfold. First, more cases are routed to human review, especially when evidence is incomplete or policy prerequisites are missing. Second, replayable accountability requires storage of pinned decision-basis artifacts, including evidence references, policy identifiers, and replay bindings. Third, governance can reduce raw automation yield because some superficially plausible actions are intentionally not allowed to execute. Fourth, policy maintenance becomes an ongoing operational responsibility rather than a one-time prompt-engineering task. These costs are acceptable only where execution mistakes are expensive enough that unsafe-allow reduction, auditability, and intervention discipline matter more than maximum straight-through processing.
+
+\subsection{Validation Roadmap}
+\begin{sloppypar}
+The next validation steps are operational rather than conceptual. External dual-rater adjudication and pinned comparative scoring have now been completed for the thirty-case public-source-derived benchmark, and the frozen four-case subset remains available for separate sensitivity reporting. The main next priorities are stronger baseline sets, release hardening for adjudication sheets and frozen manifests, benchmark-construction logs, broader third-party benchmark coverage, explicit gate ablations, and version-to-version regression studies so that reviewers can better audit both the boundary between public artifacts and author annotations and the sensitivity of admissibility decisions to model or policy evolution.
+\end{sloppypar}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper addresses the challenge of semantic governance in agentic execution by separating plausibility from admissibility. By defining core objects, control boundaries, and execution rules, it presents a governance architecture for deciding when agent-proposed actions are sufficiently justified, aligned, and replayable to execute.
+
+The benchmark scenarios make visible how semantic governance can intercept failure modes, escalate unresolved cases, and require replayable accountability. The REA instantiation is useful here not because accounting is the only target domain, but because it exposes ambiguity, policy conflict, and audit requirements in a compact stress test. On the reported slices, the governed path eliminates unsafe allows observed in the direct baselines under the pinned configurations used here, especially in evidence-gap, policy-conflict, and projection-rejection settings where execution control matters most. More generally, the paper reframes agent evaluation from a pure generation question into a governed decision question with explicit intervention states and replayable justification. In that sense, Semantier governs the execution of agent-proposed semantic actions rather than the low-level execution of ordinary program instructions.
+
+\begin{sloppypar}
+The current results support framework-level feasibility and bounded outcome differentiation on the reported benchmark slices, not definitive benchmark validation or universal superiority. The strongest claim supported here is that, on pinned benchmark slices with frozen artifacts and labels, governed intervention can produce materially different execution decisions from direct projection baselines. Strengthening baseline coverage beyond the current direct and cautious families, quantifying governance overhead, and extending evaluation to broader third-party evidence sources remain the most important next steps.
+\end{sloppypar}
+
+\section*{Data Availability}
+For anonymous review, direct repository identifiers are omitted from the manuscript. The benchmark definitions, case packets, pinned baseline artifacts, source manifests, adjudication materials, and regression tests are bundled in the anonymized supplementary material prepared for submission. A persistent public archive will be released after the review process.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{ref}
+\end{document}

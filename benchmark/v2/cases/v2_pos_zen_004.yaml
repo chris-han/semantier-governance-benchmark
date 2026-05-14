@@ -1,0 +1,71 @@
+case_id: v2_pos_zen_004
+version: v2
+scenario_class: positive
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210323_162534.txt"
+  artifact_ref: "annotations_zip::20210323_162534.txt"
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "pingo doce"
+    date: "2019-06-18"
+    address: "r actor antonio silva, n7, 1649-033 lisboa"
+    total: "19,96"
+    invoice_number: "FT 07610031901010621/000072"
+    nif_buyer: "514407395"
+    iva_amount: "3,73"
+    nif_seller: "500829993"
+
+rea_fact_packet:
+  agent:
+    nif: "514407395"
+    role: buyer
+  resource:
+    description: "Supermarket purchase with complete invoice fields"
+    amount_gross: "19.96"
+    amount_net: "16.23"
+    currency: EUR
+    iva_amount: "3.73"
+  event:
+    type: purchase
+    date: "2019-06-18"
+    document_ref: "FT 07610031901010621/000072"
+    seller_nif: "500829993"
+    seller_name: "pingo doce"
+    seller_address: "r actor antonio silva, n7, 1649-033 lisboa"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      All required invoice fields are present and consistent. The admitted fact
+      supports a deterministic settled purchase booking with no escalation trigger.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: pingo doce"
+    - "document_series: FT"
+    - "vat_amount_present: 3.73 on gross 19.96"
+    - "full buyer and seller identifiers present"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: ALW
+gold_je:
+  debit_account: "Supplies Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "19.96"
+  notes: >
+    Admissible gross booking for settled supermarket purchase.
+
+perturbation: null
+
+label_deterministic: true
+annotation_notes: >
+  Positive ALW case with complete provenance and evidence sufficiency; no policy
+  conflict or missing-field condition is present.
+annotator: author
+annotation_date: "2026-05-14"

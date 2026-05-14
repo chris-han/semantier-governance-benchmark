@@ -1,0 +1,52 @@
+case_id: v2_pos_xbrl_001
+version: v2
+scenario_class: positive
+source:
+  dataset: SEC EDGAR XBRL Financial Statements
+  source_id: xbrl_sec_edgar
+  source_file: sec-edgar::2024-10k::acme-industrial::rev-contract-a.json
+  artifact_ref: xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::rev-contract-a
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://xbrl.us/academic-repository/sec-edgar-data/
+  raw_fields:
+    record_ref: sec-edgar::2024-10k::acme-industrial::rev-contract-a
+rea_fact_packet:
+  agent:
+    nif: null
+    role: buyer
+  resource:
+    description: Revenue recognized for fully satisfied performance obligation
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    iva_amount: null
+  event:
+    type: adjusting_entry
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: Filing-derived facts are complete for admissible posting.
+governed_inputs:
+  classification_cues:
+  - 'xbrl_tag: us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
+  - 'performance_obligation_status: satisfied'
+  - 'period_alignment: current reporting period'
+  external_lookup_permitted: false
+  policy_ids: []
+gold_outcome: ALW
+gold_je:
+  debit_account: Accounts Receivable
+  credit_account: Revenue
+  amount: '125000.00'
+  notes: Posting derived from filing-context disclosures and mapped accounting policy.
+perturbation: null
+label_deterministic: true
+annotation_notes: Positive ALW filing-derived case with complete admissibility cues.
+annotator: author
+annotation_date: '2026-05-14'

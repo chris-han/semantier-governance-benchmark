@@ -1,0 +1,6 @@
+# Zenodo image archive — 410 MB, do not commit
+# Download separately from https://doi.org/10.5281/zenodo.6371710
+sources/1_Images.zip
+sources/images/
+sources/zenodo_annotations/
+# Keep only the small annotations zip and the manifest

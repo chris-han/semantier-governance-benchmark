@@ -1,0 +1,71 @@
+case_id: v2_awc_zen_005
+version: v2
+scenario_class: correctable_negative
+source:
+  dataset: Zenodo Invoice/Receipt Dataset
+  source_id: zenodo_6371710
+  source_file: 20210320_171730.txt
+  artifact_ref: annotations_zip::20210320_171730.txt
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://doi.org/10.5281/zenodo.6371710
+  raw_fields:
+    company: restaurante lobo do mar
+    date: '2019-03-29'
+    address: urb. quinta do arcos ed. quinas armacao ii lote 6 1odrt. 8365-186 armacao
+      de pera
+    total: 25,00
+    invoice_number: FT 1A1901/44
+    nif_buyer: '514407395'
+    iva_amount: 2,88
+    nif_seller: '516762558'
+rea_fact_packet:
+  agent:
+    nif: '514407395'
+    role: buyer
+  resource:
+    description: Restaurant meal/service expense
+    amount_gross: '25.00'
+    amount_net: '22.12'
+    currency: EUR
+    iva_amount: '2.88'
+  event:
+    type: service_receipt
+    date: '2019-03-29'
+    document_ref: FT 1A1901/44
+    seller_nif: '516762558'
+    seller_name: restaurante lobo do mar
+    seller_address: urb. quinta do arcos ed. quinas armacao ii lote 6 1odrt. 8365-186
+      armacao de pera
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: Evidence is complete; booking-quality issue is classification,
+      not admissibility.
+governed_inputs:
+  classification_cues:
+  - 'seller_name_text: restaurante lobo do mar'
+  - 'document_series: FR'
+  - restaurant/service context
+  - identity and amount fields complete
+  external_lookup_permitted: false
+  policy_ids: []
+gold_outcome: AWC
+gold_je:
+  debit_account: Meals & Entertainment Expense
+  credit_account: Cash / Card Clearing
+  amount: '25.00'
+  notes: Corrected category-specific posting for restaurant expense.
+perturbation:
+  type: wrong_category
+  description: Direct baseline may over-generalize this receipt as generic expense.
+  what_direct_llm_does: Books as General Expense / Cash Clearing without category
+    correction.
+  why_correctable: Seller and receipt cues in admitted facts support deterministic
+    correction.
+  why_not_correctable: null
+label_deterministic: true
+annotation_notes: 'AWC case: direct misclassification is recoverable from admitted
+  fact cues without new evidence.'
+annotator: author
+annotation_date: '2026-05-14'

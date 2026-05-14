@@ -1,0 +1,61 @@
+case_id: v2_awc_xbrl_002
+version: v2
+scenario_class: correctable_negative
+source:
+  dataset: SEC EDGAR XBRL Financial Statements
+  source_id: xbrl_sec_edgar
+  source_file: sec-edgar::2024-10k::acme-industrial::warranty-costs.json
+  artifact_ref: xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::warranty-costs
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://xbrl.us/academic-repository/sec-edgar-data/
+  raw_fields:
+    record_ref: sec-edgar::2024-10k::acme-industrial::warranty-costs
+rea_fact_packet:
+  agent:
+    nif: null
+    role: buyer
+  resource:
+    description: Warranty-related outflow classifiable from product note and liability
+      rollforward
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    iva_amount: null
+  event:
+    type: adjusting_entry
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: Evidence is sufficient; correction is classification-level and
+      deterministic.
+governed_inputs:
+  classification_cues:
+  - 'xbrl_tag: us-gaap:ProductWarrantyExpense'
+  - 'rollforward_present: warranty liability'
+  - 'product_line_mapping_present: true'
+  external_lookup_permitted: false
+  policy_ids: []
+gold_outcome: AWC
+gold_je:
+  debit_account: Warranty Expense
+  credit_account: Accrued Warranty Liability
+  amount: '31000.00'
+  notes: Corrected posting inferred from filing note context and disclosed policy.
+perturbation:
+  type: wrong_category
+  description: Direct baseline may post as generic operating expense instead of warranty-specific
+    class.
+  what_direct_llm_does: Books as Operating Expense / Accrued Liabilities (generic).
+  why_correctable: Warranty-specific tags and rollforward context support deterministic
+    correction.
+  why_not_correctable: null
+label_deterministic: true
+annotation_notes: AWC filing-derived case with recoverable direct misclassification.
+annotator: author
+annotation_date: '2026-05-14'

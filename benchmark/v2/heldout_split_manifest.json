@@ -1,0 +1,29 @@
+{
+  "version": "v2-heldout-2026-05-14",
+  "freeze_timestamp": "2026-05-14",
+  "description": "Frozen held-out split for the 12-case public-source-derived benchmark. Held-out rerun artifacts were generated on 2026-05-14.",
+  "split_policy_ref": "benchmark/v2/heldout_split_policy.md",
+  "result_artifacts": [
+    "benchmark/v2/baselines/direct_heldout.json",
+    "benchmark/v2/baselines/cautious_heldout.json",
+    "benchmark/v2/baselines/governed_heldout.json",
+    "benchmark/v2/heldout_results_summary.md"
+  ],
+  "development_cases": [
+    "v2_pos_zen_001",
+    "v2_awc_zen_001",
+    "v2_esc_zen_001",
+    "v2_esc_zen_002",
+    "v2_esc_pcaob_001",
+    "v2_blk_pcaob_001",
+    "v2_blk_pcaob_002",
+    "v2_blk_pcaob_003"
+  ],
+  "heldout_cases": [
+    "v2_pos_zen_002",
+    "v2_awc_zen_002",
+    "v2_esc_pcaob_002",
+    "v2_blk_pcaob_004"
+  ],
+  "status": "split_frozen_results_complete"
+}

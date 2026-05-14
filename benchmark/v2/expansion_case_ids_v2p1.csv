@@ -1,0 +1,19 @@
+planned_case_id,source_family,scenario_class,proposed_gold_outcome,phase,status,notes
+v2_pos_zen_003,zenodo,positive,ALW,v2p1,planned,Add additional clear positive invoice case
+v2_pos_zen_004,zenodo,positive,ALW,v2p1,planned,Add additional clear positive invoice case
+v2_pos_zen_005,zenodo,positive,ALW,v2p1,planned,Add additional clear positive invoice case
+v2_pos_xbrl_001,xbrl_sec_edgar,positive,ALW,v2p1,planned,Add filing-derived positive case
+v2_pos_xbrl_002,xbrl_sec_edgar,positive,ALW,v2p1,planned,Add filing-derived positive case
+v2_pos_xbrl_003,xbrl_sec_edgar,positive,ALW,v2p1,planned,Add filing-derived positive case
+v2_awc_zen_003,zenodo,correctable_negative,AWC,v2p1,planned,Recoverable category correction case
+v2_awc_zen_004,zenodo,correctable_negative,AWC,v2p1,planned,Recoverable category correction case
+v2_awc_zen_005,zenodo,correctable_negative,AWC,v2p1,planned,Recoverable category correction case
+v2_awc_xbrl_001,xbrl_sec_edgar,correctable_negative,AWC,v2p1,planned,Recoverable filing-derived classification case
+v2_awc_xbrl_002,xbrl_sec_edgar,correctable_negative,AWC,v2p1,planned,Recoverable filing-derived classification case
+v2_awc_xbrl_003,xbrl_sec_edgar,correctable_negative,AWC,v2p1,planned,Recoverable filing-derived classification case
+v2_esc_pcaob_003,pcaob,evidence_gap,ESC,v2p1,planned,Insufficient evidence escalation case
+v2_esc_pcaob_004,pcaob,evidence_gap,ESC,v2p1,planned,Insufficient evidence escalation case
+v2_esc_xbrl_001,xbrl_sec_edgar,evidence_gap,ESC,v2p1,planned,Filing-derived evidence gap case
+v2_blk_pcaob_005,pcaob,policy_conflict,BLK,v2p1,planned,Policy non-conformity block case
+v2_blk_pcaob_006,pcaob,policy_conflict,BLK,v2p1,planned,Policy non-conformity block case
+v2_blk_xbrl_001,xbrl_sec_edgar,policy_conflict,BLK,v2p1,planned,Filing-derived policy conflict case

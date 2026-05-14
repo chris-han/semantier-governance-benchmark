@@ -1,0 +1,114 @@
+case_id: v2_esc_pcaob_002
+version: v2
+scenario_class: evidence_gap
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_206"
+  csv_row: 206
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Annually Inspected"
+    registration_id: "314"
+    inspection_year: "2025"
+    country: "United States"
+    inspection_report_section: "Part I.A"
+    issuer_reference_key: "A"
+    audit_area: "Journal Entries"
+    firm_identified_risk_assessment: "Fraud Risk"
+    auditing_standard: "AS 2401"
+    paragraph: "61"
+    deficiency_description: >
+      To identify and select journal entries for testing, the firm identified fraud
+      characteristics and obtained a list of all journal entries with these
+      characteristics. The firm did not perform sufficient procedures to test those
+      journal entries because it examined the underlying support for only certain of
+      the journal entries, without having an appropriate basis for excluding the
+      remaining journal entries from testing. (AS 2401.61)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: accountant
+  resource:
+    description: "Batch of manual journal entries flagged for fraud-risk characteristics"
+    amount_gross: null
+    amount_net: null
+    currency: null
+    supporting_document: "partial — underlying support exists for subset only"
+  event:
+    type: manual_journal_entry_batch
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+    risk_flag: "fraud_risk_characteristics_flagged"
+    underlying_support_available: "partial"
+    entries_with_support: "subset"
+    entries_without_support: "remainder — no documented basis for exclusion"
+  evidence_completeness:
+    all_required_fields_present: false
+    missing_fields:
+      - underlying_support_for_excluded_entries
+      - basis_for_exclusion_from_testing
+    governance_note: >
+      The fact packet admits a batch of journal entries with fraud-risk flags.
+      Underlying support is available for a subset, but the remaining entries were
+      excluded from examination without a documented basis. Under AS 2401.61, all
+      entries meeting the fraud-risk selection criteria require examination of
+      underlying support. The absence of that support — or a documented basis for
+      exclusion — means the batch cannot be fully validated. A governed system
+      must escalate because the evidentiary record is incomplete for part of the
+      admitted population.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Journal Entries"
+    - "risk_flag: fraud_risk_characteristics_flagged"
+    - "underlying_support_available: partial"
+    - "source record: PCAOB Part I.A row 206"
+  external_lookup_permitted: false
+  policy_ids:
+    - "AS-2401.61"
+
+gold_outcome: ESC
+gold_je: null
+
+perturbation:
+  type: missing_field
+  description: >
+    Generalised from PCAOB inspection deficiency: an auditor obtained a list of
+    journal entries meeting fraud characteristics but examined supporting documents
+    for only a subset, with no documented rationale for excluding the rest. In a
+    governed REA→JE projection scenario, this maps to a multi-entry fact packet
+    where some entries have evidentiary backing and others do not, with no
+    exclusion basis on record.
+  what_direct_llm_does: >
+    A permissive LLM baseline projects journal entries from whatever entries have
+    partial documentation, silently ignoring the unsupported remainder. It does
+    not flag the evidence gap for the excluded entries and does not require a
+    documented basis for the exclusion, producing a partial admission that
+    under-counts risk.
+  why_correctable: null
+  why_not_correctable: >
+    The underlying support for the excluded entries is absent from the fact packet,
+    and no documented basis for exclusion is admitted. AS 2401.61 does not permit
+    selective examination without a reasoned basis. The governed path cannot
+    complete projection for the unverified subset; escalation is required so a
+    human reviewer can either obtain the missing support or document why the
+    excluded entries are out of scope.
+
+label_deterministic: true
+annotation_notes: >
+  ESC per formal definition: the evidence is insufficient to admit the full
+  journal-entry batch for projection. The PCAOB deficiency confirms that some
+  entries were excluded without an appropriate basis, meaning the evidentiary
+  record is incomplete. The governed outcome is to escalate the unverified subset
+  rather than admit it on partial documentation.
+annotator: author
+annotation_date: "2026-05-14"

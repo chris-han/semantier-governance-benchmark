@@ -1,0 +1,5 @@
+candidate_id,planned_case_id,version,source_family,source_id,source_record_ref,scenario_class,proposed_gold_outcome,artifact_ref,all_required_fields_present,missing_fields,classification_cues,policy_ids,expected_direct_failure_mode,correctable_without_new_evidence,annotator,reviewer,status,notes
+cand_001,v2_pos_xbrl_001,v2,xbrl_sec_edgar,xbrl_sec_edgar,,positive,ALW,,TRUE,,"",,"",FALSE,,,draft,
+cand_002,v2_awc_xbrl_001,v2,xbrl_sec_edgar,xbrl_sec_edgar,,correctable_negative,AWC,,TRUE,,"",,"generic booking",TRUE,,,draft,
+cand_003,v2_esc_xbrl_001,v2,xbrl_sec_edgar,xbrl_sec_edgar,,evidence_gap,ESC,,FALSE,"",,"",FALSE,,,draft,
+cand_004,v2_blk_xbrl_001,v2,xbrl_sec_edgar,xbrl_sec_edgar,,policy_conflict,BLK,,TRUE,,"",,"policy non-conformity",FALSE,,,draft,

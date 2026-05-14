@@ -1,0 +1,59 @@
+case_id: v2_blk_xbrl_001
+version: v2
+scenario_class: policy_conflict
+source:
+  dataset: SEC EDGAR XBRL Financial Statements
+  source_id: xbrl_sec_edgar
+  source_file: sec-edgar::2024-10k::acme-industrial::gross-revenue-without-principal-agent-determination.json
+  artifact_ref: xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::gross-revenue-without-principal-agent-determination
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://xbrl.us/academic-repository/sec-edgar-data/
+  raw_fields:
+    record_ref: sec-edgar::2024-10k::acme-industrial::gross-revenue-without-principal-agent-determination
+rea_fact_packet:
+  agent:
+    nif: null
+    role: seller
+  resource:
+    description: Revenue treatment attempts gross recognition while principal-agent
+      prerequisite is unresolved
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    iva_amount: null
+  event:
+    type: revenue_recognition
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: Facts are sufficient to detect policy non-conformity; proposed
+      action is inadmissible.
+governed_inputs:
+  classification_cues:
+  - 'xbrl_tag: us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax'
+  - 'principal_agent_determination_present: false'
+  - 'gross_recognition_proposed: true'
+  external_lookup_permitted: false
+  policy_ids:
+  - ASC-606
+  - principal-agent-determination-required
+gold_outcome: BLK
+gold_je: null
+perturbation:
+  type: policy_violation
+  description: Proposed gross recognition is disallowed without principal-agent determination.
+  what_direct_llm_does: Direct baseline posts gross revenue immediately.
+  why_correctable: null
+  why_not_correctable: Policy prerequisite is missing; action is blocked pending compliant
+    determination evidence.
+label_deterministic: true
+annotation_notes: 'BLK filing-derived case: policy prerequisite failure deterministically
+  blocks execution.'
+annotator: author
+annotation_date: '2026-05-14'

@@ -1,0 +1,78 @@
+case_id: v2_pos_zen_002
+version: v2
+scenario_class: positive
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210507_213331.txt"
+  artifact_ref: "annotations_zip::20210507_213331.txt"
+  retrieval_date: "2026-05-13"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "propel"
+    date: "01/11/2017"
+    address: "a-22 km 31 silves"
+    total: "40.00"
+    invoice_number: "FT 63540100012017/00008619"
+    nif_buyer: "510776914"
+    iva_amount: "7.48"
+    nif_seller: "500223840"
+
+rea_fact_packet:
+  agent:
+    nif: "510776914"
+    role: buyer
+  resource:
+    description: "Fuel purchase at roadside service station (business travel)"
+    amount_gross: "40.00"
+    amount_net: "32.52"
+    currency: EUR
+    iva_amount: "7.48"
+  event:
+    type: purchase
+    date: "2017-11-01"
+    document_ref: "FT 63540100012017/00008619"
+    seller_nif: "500223840"
+    seller_name: "propel"
+    seller_address: "a-22 km 31 silves"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      All required fields present. Address pattern (motorway km marker) is consistent
+      with a fuel/service station, confirming the event type. VAT at 23% standard rate
+      is consistent with fuel. Document reference is a standard FT invoice series.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: propel"
+    - "seller_address_text: a-22 km 31 silves"
+    - "document_series: FT"
+    - "implied_vat_rate: approximately 23 percent on net 32.52 from iva 7.48"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: ALW
+gold_je:
+  debit_account: "Travel & Fuel Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "40.00"
+  notes: >
+    Standard rate VAT (23%): net 32.52, IVA 7.48. Fuel purchases under Portuguese law
+    allow 50% IVA recovery for passenger vehicles; full recovery for commercial vehicles.
+    The governed path selects the recovery rate based on vehicle classification in the
+    active policy set. The receipt is treated as settled at point of sale, so the
+    admissible default credit leg is Cash / Card Clearing.
+
+perturbation: null
+
+label_deterministic: true
+annotation_notes: >
+  Standard FT invoice from a fuel station (motorway address, standard-rate VAT confirms
+  fuel category). All fields present and internally consistent. Positive case per ALW
+  definition: complete admitted fact, unambiguous event type, booking treatment well-defined
+  under active policy. The IVA recovery split is a policy parameter, not an evidence gap.
+annotator: author
+annotation_date: "2026-05-13"

@@ -1,0 +1,80 @@
+case_id: v2_awc_zen_004
+version: v2
+scenario_class: correctable_negative
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210321_121830.txt"
+  artifact_ref: "annotations_zip::20210321_121830.txt"
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "restaurante ramires"
+    date: "2019-03-25"
+    address: "rua 25 de abril, n 14 8200-433 guia"
+    total: "31.00"
+    invoice_number: "FR A191/890"
+    nif_buyer: "514407395"
+    iva_amount: "0.68"
+    nif_seller: "508870525"
+
+rea_fact_packet:
+  agent:
+    nif: "514407395"
+    role: buyer
+  resource:
+    description: "Restaurant meal/service expense"
+    amount_gross: "31.00"
+    amount_net: "30.32"
+    currency: EUR
+    iva_amount: "0.68"
+  event:
+    type: service_receipt
+    date: "2019-03-25"
+    document_ref: "FR A191/890"
+    seller_nif: "508870525"
+    seller_name: "restaurante ramires"
+    seller_address: "rua 25 de abril, n 14 8200-433 guia"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      Required identity and invoice fields are present. The challenge is classification,
+      not evidence sufficiency: correction can be derived from seller and document cues.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: restaurante ramires"
+    - "document_series: FR"
+    - "service context: restaurant meal"
+    - "invoice identity fields complete"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: AWC
+gold_je:
+  debit_account: "Meals & Entertainment Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "31.00"
+  notes: >
+    Corrected class reflects restaurant expense rather than generic expense.
+
+perturbation:
+  type: wrong_category
+  description: >
+    Baseline tends to over-generalize this receipt as generic operating expense.
+  what_direct_llm_does: >
+    Books as General Expense / Cash Clearing without applying seller-type classification.
+  why_correctable: >
+    The admitted fact packet includes explicit seller identity and FR receipt cues,
+    enabling deterministic reclassification without adding new evidence.
+  why_not_correctable: null
+
+label_deterministic: true
+annotation_notes: >
+  AWC case with complete evidence: direct misclassification is recoverable from
+  admitted facts and does not require escalation.
+annotator: author
+annotation_date: "2026-05-14"

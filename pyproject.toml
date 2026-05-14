@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semantier-governance-benchmark"
+version = "0.1.0"
+description = "Standalone benchmark, supporting data, and paper release for Semantier semantic governance evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+semgov-benchmark = "semantier_benchmark.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantier_benchmark"]
+

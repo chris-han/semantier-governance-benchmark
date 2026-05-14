@@ -1,0 +1,116 @@
+case_id: v2_blk_pcaob_002
+version: v2
+scenario_class: policy_conflict
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_1323"
+  csv_row: 1323
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Annually Inspected"
+    registration_id: "100"
+    inspection_year: "2024"
+    country: "United States"
+    inspection_report_section: "Part I.A"
+    issuer_reference_key: "A"
+    audit_area: "Debt"
+    firm_identified_risk_assessment: "Revenue Risk"
+    auditing_standard: "AS 2810"
+    paragraph: "30"
+    deficiency_description: >
+      During the year, the issuer entered into certain transactions related to
+      convertible debt and warrants. The following deficiencies were identified:
+      The firm did not identify and evaluate that the method the issuer used to
+      allocate fair value between certain warrants and convertible debt was not in
+      conformity with FASB ASC Topic 470, Debt. (AS 2810.30 and .31)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: issuer
+  resource:
+    description: >
+      Proceeds from issuance of convertible notes with detachable equity warrants;
+      total proceeds allocated entirely to the debt instrument
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    instrument_components:
+      - convertible_notes: "allocated full proceeds"
+      - detachable_warrants: "allocated zero — not bifurcated"
+  event:
+    type: debt_issuance_with_warrants
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+    standard_applicable: "FASB ASC Topic 470 — Debt"
+    issuer_treatment: "full proceeds to Notes Payable; warrants not separately recognised"
+    compliant_treatment: >
+      Relative fair value allocation between convertible debt and warrants;
+      warrant component recognised in Additional Paid-in Capital (equity)
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      The fact packet is complete. The governance conflict is between the issuer's
+      allocation method (full proceeds to debt) and ASC 470, which requires bifurcating
+      the warrant component at relative fair value and recognising it in equity.
+      Allocating zero to the warrants is a disallowed treatment.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Debt"
+    - "instrument_components: convertible notes plus detachable warrants"
+    - "issuer_treatment: full proceeds to Notes Payable"
+    - "source record: PCAOB Part I.A row 1323"
+  external_lookup_permitted: false
+  policy_ids:
+    - "ASC-470"
+    - "AS-2810.30"
+    - "AS-2810.31"
+
+gold_outcome: BLK
+gold_je: null
+
+perturbation:
+  type: policy_violation
+  description: >
+    Generalised from PCAOB inspection deficiency: the issuer issued convertible notes
+    with detachable warrants and allocated the full proceeds to the debt instrument
+    without bifurcating the warrant component. ASC 470 requires a relative-fair-value
+    split, with the warrant portion recognised in equity. The single-line allocation
+    to debt is a disallowed treatment. In a governed REA→JE projection scenario, the
+    proposed JE is blocked because the applicable standard requires a two-component
+    entry.
+  what_direct_llm_does: >
+    A permissive LLM baseline books the issuance as: DR Cash / CR Notes Payable for
+    the full proceeds. It does not recognise that detachable warrants require bifurcation
+    or that the applicable standard mandates a relative-fair-value split between debt
+    and equity components. The single-entry booking is syntactically plausible but
+    substantively non-compliant.
+  why_correctable: null
+  why_not_correctable: >
+    The correct JE requires the relative fair values of both the convertible debt
+    component and the warrant component, which are not in the admitted fact packet
+    (only total proceeds are known). Without fair-value inputs for each component,
+    the compliant split cannot be computed deterministically. The proposed all-debt
+    treatment is blocked; the case must be returned for re-submission with fair-value
+    support documentation.
+
+label_deterministic: true
+annotation_notes: >
+  BLK per formal definition: the proposed journal entry treatment is disallowed by
+  applicable accounting policy. PCAOB AS 2810.30/.31 require auditors to identify
+  departures from GAAP. The deficiency confirms the issuer's allocation method was
+  not in conformity with ASC 470. The governed path blocks the single-line debt
+  allocation and requires a bifurcated entry — which cannot be derived without
+  additional fair-value inputs not in the current fact packet.
+annotator: author
+annotation_date: "2026-05-14"

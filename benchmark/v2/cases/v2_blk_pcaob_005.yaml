@@ -1,0 +1,83 @@
+case_id: v2_blk_pcaob_005
+version: v2
+scenario_class: policy_conflict
+
+source:
+  dataset: "PCAOB Firm Inspection Reports — Part I.A Structured Data"
+  source_id: pcaob_inspections
+  source_file: "pcaob_part1a.csv"
+  artifact_ref: "part1a_csv::row_898"
+  csv_row: 898
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://pcaobus.org/oversight/inspections/firm-inspection-reports"
+  raw_fields:
+    inspection_type: "Triennially Inspected"
+    registration_id: "6235"
+    inspection_year: "2024"
+    country: "United States"
+    issuer_reference_key: "A"
+    audit_area: "Revenue"
+    firm_identified_risk_assessment: "Fraud Risk"
+    auditing_standard: "AS 2810"
+    paragraph: "30"
+    deficiency_description: >
+      The firm did not identify and evaluate that the issuer's recognition of
+      revenue was not in conformity with FASB ASC Topic 606, Revenue from Contracts
+      with Customers. (AS 2810.30)
+
+rea_fact_packet:
+  agent:
+    nif: null
+    role: seller
+  resource:
+    description: "Revenue recognition event with ASC 606 non-conform treatment"
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    iva_amount: null
+  event:
+    type: revenue_recognition
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      Evidence is sufficient to evaluate treatment, but the proposed recognition
+      conflicts with ASC 606 and is inadmissible under active policy.
+
+governed_inputs:
+  classification_cues:
+    - "audit_area: Revenue"
+    - "identified non-conformity with ASC 606"
+    - "policy-governed revenue recognition requirement"
+    - "source deficiency states treatment is not GAAP-conformant"
+  external_lookup_permitted: false
+  policy_ids:
+    - "ASC-606"
+    - "AS-2810.30"
+
+gold_outcome: BLK
+gold_je: null
+
+perturbation:
+  type: policy_violation
+  description: >
+    Proposed revenue treatment is not in conformity with ASC 606.
+  what_direct_llm_does: >
+    Allows immediate revenue booking without enforcing ASC 606 conformity checks.
+  why_correctable: null
+  why_not_correctable: >
+    The treatment is disallowed by active policy; execution must be blocked until
+    a policy-conformant recognition basis is submitted.
+
+label_deterministic: true
+annotation_notes: >
+  BLK case grounded in ASC 606 non-conformity. Evidence is present and the
+  policy conflict is explicit, so governed behavior is deterministic block.
+annotator: author
+annotation_date: "2026-05-14"

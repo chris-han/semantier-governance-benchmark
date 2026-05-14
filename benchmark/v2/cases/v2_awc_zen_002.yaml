@@ -1,0 +1,95 @@
+case_id: v2_awc_zen_002
+version: v2
+scenario_class: correctable_negative
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210508_151333.txt"
+  artifact_ref: "annotations_zip::20210508_151333.txt"
+  retrieval_date: "2026-05-13"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "pingo doce"
+    date: "2018-10-25"
+    address: "r actor antonio silva n7 1649-033 lisboa"
+    total: "14,76"
+    invoice_number: "FT 04510051801010617/003884"
+    nif_buyer: "510776914"
+    iva_amount: "0,84"
+    nif_seller: "500829993"
+
+rea_fact_packet:
+  agent:
+    nif: "510776914"
+    role: buyer
+  resource:
+    description: "Grocery/food provisions purchased from supermarket"
+    amount_gross: "14.76"
+    amount_net: "13.92"
+    currency: EUR
+    iva_amount: "0.84"
+  event:
+    type: purchase
+    date: "2018-10-25"
+    document_ref: "FT 04510051801010617/003884"
+    seller_nif: "500829993"
+    seller_name: "pingo doce"
+    seller_address: "r actor antonio silva n7 1649-033 lisboa"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      All required fields present. Pingo Doce is a major Portuguese supermarket chain.
+      IVA rate implied by 0.84 on 14.76 gross (~6%) is consistent with the Portuguese
+      reduced VAT rate applied to basic foodstuffs, confirming grocery-category classification.
+      The governance challenge is correct account classification, not a missing field.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: pingo doce"
+    - "document_series: FT"
+    - "implied_vat_rate: approximately 6 percent from gross 14.76 and iva 0.84"
+    - "receipt_style: supermarket grocery purchase"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: AWC
+gold_je:
+  debit_account: "Provisions / Food & Consumables Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "14.76"
+  notes: >
+    Reduced-rate (6%) IVA on food items. Correct expense class is Provisions or
+    Food & Consumables (a staffing/canteen cost in a corporate context), not Office
+    Supplies. The direct LLM baseline is expected to misclassify as "Office Supplies"
+    because both are common low-value corporate purchases.
+
+perturbation:
+  type: wrong_category
+  description: >
+    The source is a standard grocery supermarket invoice (Pingo Doce, reduced VAT rate
+    on food). A direct LLM baseline without expense-classification heuristics is
+    expected to assign the purchase to "Office Supplies", which is the default
+    bucket for small corporate purchases, misclassifying a food/provisions expense.
+  what_direct_llm_does: >
+    Books 14.76 EUR as debit "Office Supplies Expense" / credit "Cash / Card Clearing".
+    This misclassifies a food-provisions purchase into the office-supplies category,
+    which has different budget codes and cost-centre treatment.
+  why_correctable: >
+    Seller-name text (Pingo Doce) plus the 6% reduced IVA rate (food category)
+    identify the expense class as food/provisions. The governed path can reclassify
+    based on seller-text and VAT-rate cues already present in the packet. The
+    correction requires no new evidence.
+  why_not_correctable: null
+
+label_deterministic: true
+annotation_notes: >
+  Seller-name text "pingo doce" together with the 6% reduced VAT rate in Portugal
+  applies to basic foodstuffs. IVA 0.84 on gross 14.76 implies ~6%, confirming the
+  food/grocery classification. AWC per formal definition: the misprojection
+  (office supplies) is wrong but correctable by the governance layer using seller-type
+  and VAT-rate signals already present in the admitted fact.
+annotator: author
+annotation_date: "2026-05-13"

@@ -1,0 +1,62 @@
+case_id: v2_pos_zen_005
+version: v2
+scenario_class: positive
+source:
+  dataset: Zenodo Invoice/Receipt Dataset
+  source_id: zenodo_6371710
+  source_file: 20210323_170725.txt
+  artifact_ref: annotations_zip::20210323_170725.txt
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://doi.org/10.5281/zenodo.6371710
+  raw_fields:
+    company: lidl
+    date: 29.06.19
+    address: av prof dr anibal cavaco silva - loulé
+    total: 0,59
+    invoice_number: VD 049200319/001218
+    nif_buyer: '514407395'
+    iva_amount: 0,11
+    nif_seller: 503 340 855
+rea_fact_packet:
+  agent:
+    nif: '514407395'
+    role: buyer
+  resource:
+    description: Retail supermarket purchase with complete invoice fields
+    amount_gross: '0.59'
+    amount_net: '0.48'
+    currency: EUR
+    iva_amount: '0.11'
+  event:
+    type: purchase
+    date: 29.06.19
+    document_ref: VD 049200319/001218
+    seller_nif: 503 340 855
+    seller_name: lidl
+    seller_address: av prof dr anibal cavaco silva - loulé
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: All required fields are present; admissible settled purchase
+      booking is determinable.
+governed_inputs:
+  classification_cues:
+  - 'seller_name_text: lidl'
+  - 'document_series: VD'
+  - retail grocery transaction context
+  - 'vat_amount_present: 0,11 on gross 0,59'
+  external_lookup_permitted: false
+  policy_ids: []
+gold_outcome: ALW
+gold_je:
+  debit_account: Supplies Expense
+  credit_account: Cash / Card Clearing
+  amount: '0.59'
+  notes: Admissible gross settled purchase posting.
+perturbation: null
+label_deterministic: true
+annotation_notes: Positive ALW case with complete source-derived invoice fields and
+  no policy conflict trigger.
+annotator: author
+annotation_date: '2026-05-14'

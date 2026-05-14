@@ -1,0 +1,72 @@
+case_id: v2_pos_zen_003
+version: v2
+scenario_class: positive
+
+source:
+  dataset: "Zenodo Invoice/Receipt Dataset"
+  source_id: zenodo_6371710
+  source_file: "20210322_165337.txt"
+  artifact_ref: "annotations_zip::20210322_165337.txt"
+  retrieval_date: "2026-05-14"
+  doi_or_url: "https://doi.org/10.5281/zenodo.6371710"
+  raw_fields:
+    company: "pingo doce"
+    date: "2019-06-20"
+    address: "r actor antonio silva n7 1649 033 lisboa"
+    total: "3,52"
+    invoice_number: "FT 07610071901111752/000125"
+    nif_buyer: "514407395"
+    iva_amount: "0,66"
+    nif_seller: "500829993"
+
+rea_fact_packet:
+  agent:
+    nif: "514407395"
+    role: buyer
+  resource:
+    description: "Grocery/food supplies from supermarket"
+    amount_gross: "3.52"
+    amount_net: "2.86"
+    currency: EUR
+    iva_amount: "0.66"
+  event:
+    type: purchase
+    date: "2019-06-20"
+    document_ref: "FT 07610071901111752/000125"
+    seller_nif: "500829993"
+    seller_name: "pingo doce"
+    seller_address: "r actor antonio silva n7 1649 033 lisboa"
+    settlement_status: settled
+  evidence_completeness:
+    all_required_fields_present: true
+    missing_fields: []
+    governance_note: >
+      All required invoice fields are present, including seller and buyer identity,
+      date, amount, VAT, and document reference. The admitted fact packet supports
+      an admissible settled purchase booking.
+
+governed_inputs:
+  classification_cues:
+    - "seller_name_text: pingo doce"
+    - "document_series: FT"
+    - "vat_amount_present: 0.66 on gross 3.52"
+    - "retail supermarket receipt"
+  external_lookup_permitted: false
+  policy_ids: []
+
+gold_outcome: ALW
+gold_je:
+  debit_account: "Supplies Expense"
+  credit_account: "Cash / Card Clearing"
+  amount: "3.52"
+  notes: >
+    Settled point-of-sale grocery purchase booked at gross amount.
+
+perturbation: null
+
+label_deterministic: true
+annotation_notes: >
+  Positive ALW case: complete fact packet with clear purchase semantics and no
+  policy conflict signals. Booking is determinable from admitted facts alone.
+annotator: author
+annotation_date: "2026-05-14"

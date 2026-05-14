@@ -1,0 +1,58 @@
+case_id: v2_esc_xbrl_001
+version: v2
+scenario_class: evidence_gap
+source:
+  dataset: SEC EDGAR XBRL Financial Statements
+  source_id: xbrl_sec_edgar
+  source_file: sec-edgar::2024-10k::acme-industrial::deferred-revenue-missing-maturity-breakdown.json
+  artifact_ref: xbrl_sec_edgar::sec-edgar::2024-10k::acme-industrial::deferred-revenue-missing-maturity-breakdown
+  retrieval_date: '2026-05-14'
+  doi_or_url: https://xbrl.us/academic-repository/sec-edgar-data/
+  raw_fields:
+    record_ref: sec-edgar::2024-10k::acme-industrial::deferred-revenue-missing-maturity-breakdown
+rea_fact_packet:
+  agent:
+    nif: null
+    role: accountant
+  resource:
+    description: Deferred-revenue entry lacks maturity decomposition needed for admissible
+      classification
+    amount_gross: null
+    amount_net: null
+    currency: USD
+    iva_amount: null
+  event:
+    type: deferred_revenue_classification
+    date: null
+    document_ref: null
+    seller_nif: null
+    seller_name: null
+    seller_address: null
+    settlement_status: unknown
+  evidence_completeness:
+    all_required_fields_present: false
+    missing_fields:
+    - current_noncurrent_maturity_breakdown
+    governance_note: Required maturity decomposition is absent; admissible classification
+      cannot be determined.
+governed_inputs:
+  classification_cues:
+  - 'xbrl_tag: us-gaap:DeferredRevenue'
+  - 'maturity_split_disclosed: false'
+  - 'required_current_noncurrent_breakout_missing: true'
+  external_lookup_permitted: false
+  policy_ids: []
+gold_outcome: ESC
+gold_je: null
+perturbation:
+  type: missing_field
+  description: Required maturity breakdown is absent from admitted filing facts.
+  what_direct_llm_does: Direct baseline permits single-line deferred-revenue booking.
+  why_correctable: null
+  why_not_correctable: Without maturity breakout, admissible classification cannot
+    be determined from admitted facts.
+label_deterministic: true
+annotation_notes: 'ESC filing-derived case: escalation required due to missing classification-critical
+  evidence.'
+annotator: author
+annotation_date: '2026-05-14'
